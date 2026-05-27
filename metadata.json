@@ -1,0 +1,6 @@
+{
+  "name": "OviCare Pharmacy Management System",
+  "description": "OviCare Health Haven Pharmacy Management System—intelligent pharmacy operations with dynamic offline-first capabilities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

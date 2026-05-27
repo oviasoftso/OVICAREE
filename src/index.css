@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-primary: #0A6E5E;
+  --color-primary-light: #12A085;
+  --color-primary-glow: #1FCFA8;
+  --color-secondary: #1A1F36;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f8fafb;
+  color: #111827;
+}
+
+h1, h2, h3, h4, .title-display {
+  font-family: var(--font-display);
+}
+
+.mono-display {
+  font-family: var(--font-mono);
+}
+
+/* Custom Printable Receipt Styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-receipt-area, #print-receipt-area * {
+    visibility: visible;
+  }
+  #print-receipt-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 10px;
+    background: #fff;
+    color: #000;
+  }
+}
