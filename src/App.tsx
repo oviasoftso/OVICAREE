@@ -80,7 +80,7 @@ export default function App() {
     branches: 'HQ Multi-Branch Real-Time Performance Cockpit',
     staff: 'Executive Staff Directory',
     loyalty: 'Patient Health & Loyalty Rewards portal',
-    reports: 'Corporate Revenue Margin Accounts center',
+    reports: 'Analytics & Performance Reports Centre',
     settings: 'Global parameters & Diagnostics control',
     audit: 'Administrative Activity Audit logs'
   };
@@ -253,6 +253,7 @@ export default function App() {
           {activeView === 'inventory' && <InventoryManager />}
           {activeView === 'patients' && <PatientRecords />}
           {activeView === 'financials' && <FinancialDashboard />}
+          {activeView === 'reports' && <FinancialDashboard />}
           {activeView === 'branches' && <BranchMonitoring />}
           {activeView === 'staff' && <BranchStaffManager />}
           {activeView === 'loyalty' && <CustomerDashboard />}

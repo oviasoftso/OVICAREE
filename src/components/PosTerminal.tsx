@@ -890,22 +890,22 @@ export function PosTerminal() {
               <X size={16} />
             </button>
 
-            <div className="text-center pb-4 border-b border-slate-200 mb-4 flex flex-col items-center">
-              <span className="text-3xl mb-1.5">🌿</span>
-              <h3 className="font-extrabold text-slate-800 font-display text-sm tracking-tight text-center leading-none">
-                Health Haven Pharmacy
-              </h3>
-              <p className="text-[10px] text-teal-800 tracking-wider font-extrabold uppercase mt-1">
-                {currentBranch.name}
-              </p>
-              <p className="text-[10px] text-slate-400 mt-1 leading-normal max-w-[200px]">
-                {currentBranch.address}
-              </p>
-            </div>
-
             {/* Print Area Selector ID */}
             <div id="print-receipt-area" className="flex flex-col gap-3 font-mono text-[11px] leading-tight text-slate-800 bg-slate-50/50 p-4 rounded-xl border border-slate-100">
               
+              <div className="text-center pb-4 border-b border-black mb-4 flex flex-col items-center print:border-black">
+                <span className="text-3xl mb-1.5 print:hidden">🌿</span>
+                <h3 className="font-extrabold text-black font-display text-sm tracking-tight text-center leading-none">
+                  {settings.find(s => s.key === 'clinic_name')?.value || 'Health Haven Pharmacy'}
+                </h3>
+                <p className="text-[10px] text-black tracking-wider font-extrabold uppercase mt-1">
+                  {currentBranch.name}
+                </p>
+                <p className="text-[10px] text-black mt-1 leading-normal max-w-[200px] text-center">
+                  {currentBranch.address}
+                </p>
+              </div>
+
               <div className="flex items-center justify-between">
                 <span>RECEIPT:</span>
                 <span className="font-bold">{printedReceipt.sale.receipt_number}</span>

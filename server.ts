@@ -246,9 +246,13 @@ async function serveApp() {
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`[OviCare Server] Running in ${process.env.NODE_ENV || 'development'} mode on port http://0.0.0.0:${PORT}`);
-  });
+  if (process.env.VERCEL !== '1') {
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`[OviCare Server] Running in ${process.env.NODE_ENV || 'development'} mode on port http://0.0.0.0:${PORT}`);
+    });
+  }
 }
 
 serveApp();
+
+export default app;
