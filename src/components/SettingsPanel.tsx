@@ -65,7 +65,7 @@ export function SettingsPanel() {
   };
 
   return (
-    <div className="flex flex-col gap-6 h-[calc(100vh-130px)] overflow-y-auto pr-2">
+    <div className="flex flex-col gap-6 h-full pb-20 md:pb-0 overflow-y-auto pr-2">
       
       {/* Settings layout divided into two config columns */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

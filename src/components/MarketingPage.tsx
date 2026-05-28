@@ -8,10 +8,6 @@ interface MarketingPageProps {
 export function MarketingPage({ onStart }: MarketingPageProps) {
   return (
     <div className="bg-[#FAFDFD] min-h-screen relative overflow-hidden font-sans selection:bg-teal-100 selection:text-teal-900">
-      {/* Decorative Orbs */}
-      <div className="absolute top-[-10%] left-[-10%] w-[35vw] h-[35vw] rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[45vw] h-[45vw] rounded-full bg-teal-500/5 blur-[150px] pointer-events-none" />
-
       {/* Header Bar */}
       <nav className="border-b border-slate-100 bg-white/70 backdrop-blur-md sticky top-0 z-50 px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -93,75 +89,107 @@ export function MarketingPage({ onStart }: MarketingPageProps) {
             <p className="text-slate-500 text-sm">Every element designed on clean, high-contrast visual foundations to support quick workflows under busy clinical conditions.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* POS */}
-            <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-teal-50 text-teal-800 flex items-center justify-center mb-6">
-                  <Terminal size={22} />
-                </div>
-                <h3 className="text-lg font-bold text-slate-800 mb-2 font-display">Point of Sale Terminal</h3>
-                <p className="text-slate-500 text-xs leading-relaxed">
-                  Keyboard-friendly product lookup, split payments (Cash, Card, ECO, PSMAS Insurance Claims), automatic change calculations, and hold-sale caching buffers.
-                </p>
-              </div>
-              <span className="text-xs font-semibold text-teal-800 mt-6 inline-flex items-center gap-1">Fast Checkout</span>
-            </div>
-
-            {/* Inventory */}
-            <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center mb-6">
-                  <Layers size={22} />
-                </div>
-                <h3 className="text-lg font-bold text-slate-800 mb-2 font-display">Multi-Branch Inventory</h3>
-                <p className="text-slate-500 text-xs leading-relaxed">
-                  Batch tracking, critical expiry alerts calendar, reorder level triggers, and secure inter-branch stock reallocation transfers.
-                </p>
-              </div>
-              <span className="text-xs font-semibold text-orange-600 mt-6 inline-flex items-center gap-1">Always Stocked</span>
-            </div>
-
-            {/* Prescriptions */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* 1. Core Pharmacy */}
             <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center mb-6">
                   <Activity size={22} />
                 </div>
-                <h3 className="text-lg font-bold text-slate-800 mb-2 font-display">Smart Dispensing Queue</h3>
-                <p className="text-slate-500 text-xs leading-relaxed">
-                  Automatic drug-drug therapeutic interaction validation, patient allergy flags (e.g. penicillin triggers), and digital prescriber registry verification.
-                </p>
+                <h3 className="text-lg font-bold text-slate-800 mb-4 font-display">1. Core Pharmacy Operations & Dispensing</h3>
+                <ul className="text-slate-500 text-[13px] leading-relaxed space-y-2">
+                  <li><strong className="text-slate-700">E-Prescribing (e-Rx):</strong> Receives electronic scripts securely from doctors.</li>
+                  <li><strong className="text-slate-700">Barcoded Verification:</strong> Scans physical bottles to prevent dispensing errors.</li>
+                  <li><strong className="text-slate-700">Drug Interaction Engine:</strong> Flags dangerous drug-to-drug and drug-to-allergy conflicts.</li>
+                  <li><strong className="text-slate-700">Dosage Safety Calculator:</strong> Cross-checks safe limits based on patient vitals.</li>
+                  <li><strong className="text-slate-700">Automated Labeling:</strong> Prints custom usage instructions and warning labels.</li>
+                  <li><strong className="text-slate-700">Compound Medication Mixer:</strong> Calculates precise ingredient ratios for custom recipes.</li>
+                </ul>
               </div>
-              <span className="text-xs font-semibold text-violet-600 mt-6 inline-flex items-center gap-1">Patient Safety First</span>
             </div>
 
-            {/* Offline Capability */}
-            <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between md:col-span-2">
+            {/* 2. Inventory */}
+            <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center mb-6">
+                  <Layers size={22} />
+                </div>
+                <h3 className="text-lg font-bold text-slate-800 mb-4 font-display">2. Advanced Inventory & Supply Chain</h3>
+                <ul className="text-slate-500 text-[13px] leading-relaxed space-y-2">
+                  <li><strong className="text-slate-700">Real-Time Stock Audit:</strong> Logs inventory movement instantly across all shelves.</li>
+                  <li><strong className="text-slate-700">Smart Auto-Reordering:</strong> Places vendor orders automatically using predictive demand patterns.</li>
+                  <li><strong className="text-slate-700">Expiry Date Sentinel:</strong> Triggers early alerts to liquidate expiring stock.</li>
+                  <li><strong className="text-slate-700">Batch & Lot Tracking:</strong> Isolates specific batches instantly for manufacturing recalls.</li>
+                  <li><strong className="text-slate-700">Multi-Warehouse Sync:</strong> Manages inventory sharing between multiple branch locations.</li>
+                  <li><strong className="text-slate-700">Supplier Hub:</strong> Tracks vendor delivery speeds, pricing, and fill rates.</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* 3. CRM */}
+            <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center mb-6">
+                  <Users size={22} />
+                </div>
+                <h3 className="text-lg font-bold text-slate-800 mb-4 font-display">3. Patient Care & CRM</h3>
+                <ul className="text-slate-500 text-[13px] leading-relaxed space-y-2">
+                  <li><strong className="text-slate-700">Unified Profiles:</strong> Centralizes medical history, allergies, and insurance files.</li>
+                  <li><strong className="text-slate-700">Refill Reminders:</strong> Sends SMS or email alerts before medication runs out.</li>
+                  <li><strong className="text-slate-700">Patient Portal:</strong> Allows customers to request refills via web or app.</li>
+                  <li><strong className="text-slate-700">Medication Sync:</strong> Aligns multiple chronic prescriptions to one monthly pickup date.</li>
+                  <li><strong className="text-slate-700">Loyalty & Rewards:</strong> Manages points, tier rewards, and targeted health promotions.</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* 4. POS */}
+            <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-6">
-                  <Shield size={22} />
+                  <Terminal size={22} />
                 </div>
-                <h3 className="text-lg font-bold text-slate-800 mb-2 font-display">Offline Accessibility Protection</h3>
-                <p className="text-slate-500 text-xs leading-relaxed">
-                  Our offline capabilities keep your POS running even during network outages. Transactions accumulate locally in a hyper-resilient local storage database and sync seamlessly when connectivity is restored, preventing sales loss.
-                </p>
+                <h3 className="text-lg font-bold text-slate-800 mb-4 font-display">4. Point of Sale (POS) & Financial Management</h3>
+                <ul className="text-slate-500 text-[13px] leading-relaxed space-y-2">
+                  <li><strong className="text-slate-700">Flexible Billing:</strong> Processes cash, cards, mobile wallets, and split-payments.</li>
+                  <li><strong className="text-slate-700">Insurance Adjudication:</strong> Submits claims instantly to calculate exact customer co-pays.</li>
+                  <li><strong className="text-slate-700">A/R Ledger:</strong> Tracks corporate client tabs and outstanding facility invoices.</li>
+                  <li><strong className="text-slate-700">Cash Drawer Tracking:</strong> Logs cash drops, shifts, and discrepancies per employee.</li>
+                  <li><strong className="text-slate-700">Tax & Discount Engine:</strong> Applies local sales taxes and promotional discounts automatically.</li>
+                </ul>
               </div>
-              <span className="text-xs font-semibold text-emerald-700 mt-6 inline-flex items-center gap-1">Zero Downtime Guarantee</span>
             </div>
 
-            {/* Financial Intelligence */}
+            {/* 5. Security */}
             <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+                  <Shield size={22} />
+                </div>
+                <h3 className="text-lg font-bold text-slate-800 mb-4 font-display">5. Regulatory Compliance & Enterprise Security</h3>
+                <ul className="text-slate-500 text-[13px] leading-relaxed space-y-2">
+                  <li><strong className="text-slate-700">Controlled Substances:</strong> Logs narcotics strictly to satisfy federal reporting.</li>
+                  <li><strong className="text-slate-700">Immutable Audit Logs:</strong> Tracks every system click, edit, and deletion.</li>
+                  <li><strong className="text-slate-700">Role-Based Access:</strong> Restricts data access strictly by staff job title.</li>
+                  <li><strong className="text-slate-700">Data Encryption:</strong> Protects patient records at rest and during transmission.</li>
+                  <li><strong className="text-slate-700">Automated Backups:</strong> Saves system data to secure cloud servers hourly.</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* 6. Reporting */}
+            <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-teal-50 text-teal-800 flex items-center justify-center mb-6">
                   <TrendingUp size={22} />
                 </div>
-                <h3 className="text-lg font-bold text-slate-800 mb-2 font-display">Financial & P&L Reporting</h3>
-                <p className="text-slate-500 text-xs leading-relaxed">
-                  Generate immediate profit-loss statements (COGS vs operating expenses), manage petty cash drawers, and compute tax and VAT collection reports.
-                </p>
+                <h3 className="text-lg font-bold text-slate-800 mb-4 font-display">6. Business Intelligence & Reporting</h3>
+                <ul className="text-slate-500 text-[13px] leading-relaxed space-y-2">
+                  <li><strong className="text-slate-700">Financial Dashboards:</strong> Generates instant profit margin, revenue, and tax reports.</li>
+                  <li><strong className="text-slate-700">Sales Forecasting:</strong> Predicts future inventory needs based on historical trends.</li>
+                  <li><strong className="text-slate-700">Staff Metrics:</strong> Tracks prescription processing speeds and error rates per chemist.</li>
+                </ul>
               </div>
-              <span className="text-xs font-semibold text-blue-600 mt-6 inline-flex items-center gap-1">Real-time Visibility</span>
             </div>
           </div>
         </div>

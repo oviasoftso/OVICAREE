@@ -84,7 +84,7 @@ export function PatientRecords() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-130px)] overflow-hidden">
+    <div className="flex flex-col lg:grid lg:grid-cols-12 gap-6 h-full pb-20 md:pb-0 overflow-y-auto md:overflow-hidden">
       
       {/* LEFT PANEL: Patients list and search scoper (40%) */}
       <section className="col-span-1 lg:col-span-4 bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col h-full overflow-hidden select-none">

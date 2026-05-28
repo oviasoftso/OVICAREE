@@ -98,7 +98,7 @@ export function PrescriptionQueue() {
   };
 
   return (
-    <div className="flex flex-col gap-6 h-[calc(100vh-130px)]">
+    <div className="flex flex-col gap-6 h-full pb-20 md:pb-0">
       
       {/* Queues board status and action section */}
       <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between select-none">
@@ -115,7 +115,7 @@ export function PrescriptionQueue() {
       </div>
 
       {/* Kanban Pipeline Row Layout */}
-      <div className="flex-1 grid grid-cols-1 md:grid-cols-4 gap-4 overflow-hidden h-full">
+      <div className="flex-1 flex flex-col md:grid md:grid-cols-4 gap-4 overflow-y-auto md:overflow-hidden h-full pb-20 md:pb-0">
         
         {/* COL 1: Pending */}
         <section className="bg-slate-50 border border-slate-150 rounded-2xl p-4 flex flex-col h-full overflow-hidden select-none">

@@ -192,7 +192,7 @@ export function AIAssistantOverlay() {
 
       {/* Drawer Overlay Backdrop */}
       {isOpen && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] flex justify-end font-sans">
+        <div className="fixed inset-0 bg-slate-900/20 backdrop-blur-md z-[100] flex justify-end font-sans">
           
           {/* Drawer Canvas */}
           <section className="w-full max-w-lg bg-white h-screen shadow-2xl flex flex-col justify-between overflow-hidden relative border-l border-slate-200">

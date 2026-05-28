@@ -76,59 +76,59 @@ export function FinancialDashboard() {
   };
 
   return (
-    <div className="flex flex-col gap-6 h-[calc(100vh-130px)] overflow-y-auto pr-2">
+    <div className="flex flex-col gap-6 h-full pb-20 md:pb-0 overflow-y-auto pr-2">
       
       {/* KPI Top Row Cards Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 select-none font-sans text-xs">
         
-        <article className="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm flex flex-col justify-between">
+        <article className="bg-white border border-slate-100 p-6 rounded-[1.25rem] shadow-sm flex flex-col justify-between">
           <div>
-            <div className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">Gross Pharmacy Revenue</div>
-            <div className="text-2xl font-black text-teal-850 font-mono leading-none">
+            <div className="text-slate-500 text-[11px] font-semibold uppercase tracking-wider mb-2">Gross Revenue</div>
+            <div className="text-3xl font-bold font-display text-slate-900 leading-none tracking-tight">
               ${grossRevenue.toFixed(2)}
             </div>
           </div>
-          <p className="text-[10px] text-teal-600 mt-3 font-semibold flex items-center gap-1">
+          <p className="text-[11px] text-emerald-600 mt-4 font-semibold flex items-center gap-1.5 bg-emerald-50 w-max px-2 py-1 rounded-md">
             <TrendingUp size={12} />
             <span>+12.4% vs last cycle</span>
           </p>
         </article>
 
-        <article className="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm flex flex-col justify-between">
+        <article className="bg-white border border-slate-100 p-6 rounded-[1.25rem] shadow-sm flex flex-col justify-between">
           <div>
-            <div className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">Total Operating Expenses</div>
-            <div className="text-2xl font-black text-slate-800 font-mono leading-none">
+            <div className="text-slate-500 text-[11px] font-semibold uppercase tracking-wider mb-2">Total Expenses</div>
+            <div className="text-3xl font-bold font-display text-slate-900 leading-none tracking-tight">
               ${totalExpenses.toFixed(2)}
             </div>
           </div>
-          <p className="text-[10px] text-rose-600 mt-3 font-semibold flex items-center gap-1">
+          <p className="text-[11px] text-rose-600 mt-4 font-semibold flex items-center gap-1.5 bg-rose-50 w-max px-2 py-1 rounded-md">
             <TrendingDown size={12} />
-            <span>Outflow logged locally</span>
+            <span>System Outflow Logged</span>
           </p>
         </article>
 
-        <article className="bg-white border border-slate-200 p-5 rounded-xl shadow-sm flex flex-col justify-between">
+        <article className="bg-white border border-slate-100 p-6 rounded-[1.25rem] shadow-sm flex flex-col justify-between">
           <div>
-            <div className="text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-1">Profit margin ratio</div>
-            <div className="text-2xl font-black text-emerald-800 font-mono leading-none">
+            <div className="text-slate-500 text-[11px] font-semibold uppercase tracking-wider mb-2">Profit Margin</div>
+            <div className="text-3xl font-bold font-display text-slate-900 leading-none tracking-tight">
               {profitMarginPercent.toFixed(1)}%
             </div>
           </div>
-          <p className="text-[10px] text-emerald-600 mt-3 font-semibold flex items-center gap-1">
+          <p className="text-[11px] text-slate-600 mt-4 font-semibold flex items-center gap-1.5 bg-slate-50 w-max px-2 py-1 rounded-md">
             <Sparkles size={12} />
             <span>Healthy baseline bounds</span>
           </p>
         </article>
 
-        <article className="bg-[#FAFDFD] border border-teal-200 p-5 rounded-xl shadow-sm flex flex-col justify-between">
+        <article className="bg-slate-900 text-white border border-slate-800 p-6 rounded-[1.25rem] shadow-md flex flex-col justify-between">
           <div>
-            <div className="text-teal-800 text-[10px] font-extrabold uppercase tracking-wider mb-1">True Net Yield Profit</div>
-            <div className="text-3xl font-black text-teal-900 font-mono leading-none">
+            <div className="text-slate-400 text-[11px] font-semibold uppercase tracking-wider mb-2">Net True Yield</div>
+            <div className="text-3xl font-bold font-display text-white leading-none tracking-tight">
               ${netProfit.toFixed(2)}
             </div>
           </div>
-          <p className="text-[10px] text-teal-700 mt-3 font-bold uppercase tracking-widest leading-none font-mono">
-            Health Haven Gp
+          <p className="text-[11px] text-slate-300 mt-4 font-medium flex items-center gap-1.5 bg-slate-800/50 w-max px-2 py-1 rounded-md">
+            <span>OviCare Health Haven</span>
           </p>
         </article>
 
@@ -138,47 +138,50 @@ export function FinancialDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 select-none">
         
         {/* Double Area curve Sales trends */}
-        <section className="col-span-1 lg:col-span-8 bg-white border border-slate-150 p-6 rounded-2xl shadow-sm flex flex-col h-[320px]">
-          <h4 className="font-extrabold text-slate-850 text-xs font-display uppercase tracking-wider mb-4">
-            Network Sales Inflow vs Expense Outflow Trend (USD)
+        <section className="col-span-1 lg:col-span-8 bg-white border border-slate-100 rounded-[1.5rem] p-6 shadow-sm flex flex-col h-[380px]">
+          <h4 className="font-semibold text-slate-900 text-sm font-display mb-6">
+            Inflow vs Outflow Trend
           </h4>
-          <div className="flex-1 min-h-[140px]">
+          <div className="flex-1 min-h-[140px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorSales" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#0A6E5E" stopOpacity={0.2}/>
-                    <stop offset="95%" stopColor="#0A6E5E" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#0f172a" stopOpacity={0.1}/>
+                    <stop offset="95%" stopColor="#0f172a" stopOpacity={0}/>
                   </linearGradient>
                   <linearGradient id="colorExpenses" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#ef4444" stopOpacity={0.2}/>
-                    <stop offset="95%" stopColor="#ef4444" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#64748b" stopOpacity={0.1}/>
+                    <stop offset="95%" stopColor="#64748b" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-                <XAxis dataKey="name" stroke="#64748b" fontSize={9} />
-                <YAxis stroke="#64748b" fontSize={9} />
-                <Tooltip />
-                <Area type="monotone" dataKey="Sales" stroke="#0A6E5E" strokeWidth={2} fillOpacity={1} fill="url(#colorSales)" />
-                <Area type="monotone" dataKey="Expenses" stroke="#ef4444" strokeWidth={2} fillOpacity={1} fill="url(#colorExpenses)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#f8fafc" vertical={false} />
+                <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} />
+                <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} />
+                <Tooltip 
+                  contentStyle={{ borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                  itemStyle={{ fontWeight: 600 }}
+                />
+                <Area type="monotone" dataKey="Sales" stroke="#0f172a" strokeWidth={2.5} fillOpacity={1} fill="url(#colorSales)" />
+                <Area type="monotone" dataKey="Expenses" stroke="#64748b" strokeWidth={2} fillOpacity={1} fill="url(#colorExpenses)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </section>
 
         {/* Record drawer payout form */}
-        <section className="col-span-1 lg:col-span-4 bg-white border border-slate-150 p-6 rounded-2xl shadow-sm flex flex-col justify-between">
+        <section className="col-span-1 lg:col-span-4 bg-white border border-slate-100 rounded-[1.5rem] p-6 shadow-sm flex flex-col justify-between">
           <div>
-            <h4 className="font-extrabold text-slate-850 text-xs font-display uppercase tracking-wider mb-3">Record Payout Outflow</h4>
+            <h4 className="font-semibold text-slate-900 text-sm font-display mb-6">Record Expense</h4>
             
-            <form onSubmit={handleExpenseSubmit} className="flex flex-col gap-3 text-xs text-slate-700">
+            <form onSubmit={handleExpenseSubmit} className="flex flex-col gap-4 text-sm text-slate-700">
               
               <div>
-                <label className="block text-[10px] font-bold text-slate-550 uppercase tracking-wider mb-1">Expense Category</label>
+                <label className="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Category</label>
                 <select
                   value={expenseCategory}
                   onChange={e => setExpenseCategory(e.target.value as any)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-250 rounded-xl cursor-pointer font-medium"
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer font-medium focus:outline-none focus:border-slate-300 transition"
                 >
                   <option value="Rent">Shop Rent</option>
                   <option value="Utilities">Utilities Charges (power)</option>
@@ -190,45 +193,45 @@ export function FinancialDashboard() {
                 </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 font-sans">
+              <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-550 uppercase tracking-wider mb-1">Outflow Amount ($)</label>
+                  <label className="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Amount ($)</label>
                   <input
                     type="number"
                     required
                     value={expenseAmount}
                     onChange={e => setExpenseAmount(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-250 font-mono rounded-xl outline-none"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 font-mono rounded-xl focus:outline-none focus:border-slate-300 transition"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-550 uppercase tracking-wider mb-1">Payout Date</label>
+                  <label className="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Date</label>
                   <input
                     type="date"
                     value={expenseDate}
                     onChange={e => setExpenseDate(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-250 rounded-xl outline-none"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-slate-300 transition"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold text-slate-550 uppercase tracking-wider mb-1 font-sans">Filing Reason</label>
+                <label className="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Reason</label>
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Cleared electricity utilities bill Harare"
+                  placeholder="e.g. Cleared utilities bill"
                   value={expenseReason}
                   onChange={e => setExpenseReason(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-250 rounded-xl outline-none"
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-slate-300 transition"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-2.5 bg-slate-900 hover:bg-slate-850 text-white font-bold rounded-xl text-xs cursor-pointer transition uppercase mt-2 shadow-sm"
+                className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl text-sm transition mt-3 shadow-sm"
               >
-                Log Outflow expense
+                Log Expense
               </button>
 
             </form>
@@ -238,60 +241,59 @@ export function FinancialDashboard() {
       </div>
 
       {/* profit & Loss tabular sheet */}
-      <section className="bg-white border border-slate-150 rounded-2xl p-6 shadow-sm select-none">
-        <div className="flex items-center justify-between pb-4 border-b border-slate-200 mb-6">
+      <section className="bg-white border border-slate-100 rounded-[1.5rem] p-8 shadow-sm select-none">
+        <div className="flex items-center justify-between pb-6 border-b border-slate-100 mb-6">
           <div className="flex items-center gap-2">
-            <Wallet size={16} className="text-teal-850" />
-            <span className="font-extrabold text-slate-850 font-display text-xs uppercase tracking-wider">Formal Profit & Loss ledger Statement</span>
+            <span className="font-semibold text-slate-900 text-sm font-display tracking-wide">Ledger Statement</span>
           </div>
           
           <button
             onClick={() => window.print()}
-            className="px-3.5 py-1.5 border border-slate-250 text-slate-600 font-semibold text-[11px] rounded-xl hover:bg-slate-50 flex items-center gap-1.5 cursor-pointer transition shadow-sm bg-white font-sans"
+            className="px-4 py-2 border border-slate-200 text-slate-700 font-medium text-xs rounded-xl hover:bg-slate-50 flex items-center gap-2 cursor-pointer transition shadow-sm bg-white"
           >
-            <Download size={12} /> export statement PDF
+            <Download size={14} /> Export PDF
           </button>
         </div>
 
         {/* Tabular ledger layout */}
-        <div className="flex flex-col text-xs leading-normal select-text">
-          <header className="flex justify-between font-extrabold text-slate-500 uppercase pb-2 border-b border-slate-200">
-            <span>Accounting Line description</span>
-            <span className="font-mono text-right w-32">Financial Value</span>
+        <div className="flex flex-col text-[13px] leading-relaxed select-text">
+          <header className="flex justify-between font-semibold text-slate-400 uppercase tracking-wider pb-3 border-b border-slate-100 text-[11px]">
+            <span>Account Description</span>
+            <span className="text-right w-32">Financial Value</span>
           </header>
 
-          <div className="flex flex-col gap-1 shadow-inner p-3 bg-slate-50/20 rounded-xl mt-3 border border-slate-100">
-            <div className="flex justify-between font-bold text-slate-850 py-1.5 border-b border-slate-100">
+          <div className="flex flex-col gap-2 p-4 bg-slate-50 rounded-[1rem] mt-4 border border-slate-100">
+            <div className="flex justify-between font-semibold text-slate-900 py-1 border-b border-slate-200/50 pb-2">
               <span>Gross Retail Sales (Inflow)</span>
-              <span className="font-mono text-right text-emerald-800">${grossRevenue.toFixed(2)}</span>
+              <span className="font-mono text-right text-emerald-700">${grossRevenue.toFixed(2)}</span>
             </div>
-            <div className="flex justify-between text-slate-500 py-1 border-b border-slate-55">
-              <span>Cost of Goods Sold (COGS - stock expense purchase bases)</span>
+            <div className="flex justify-between text-slate-600 py-1 border-b border-slate-200/50 pb-2">
+              <span>Cost of Goods Sold (COGS)</span>
               <span className="font-mono text-right text-rose-600">-${cogs.toFixed(2)}</span>
             </div>
-            <div className="flex justify-between font-extrabold text-slate-850 py-2 border-b-2 border-slate-100">
-              <span>CUMULATIVE GROSS MARGIN PROFIT</span>
-              <span className="font-mono text-right text-teal-850">${grossProfit.toFixed(2)}</span>
+            <div className="flex justify-between font-bold text-slate-900 pt-2">
+              <span>GROSS MARGIN PROFIT</span>
+              <span className="font-mono text-right text-slate-900">${grossProfit.toFixed(2)}</span>
             </div>
           </div>
 
-          <div className="flex flex-col gap-1 shadow-inner p-3 bg-slate-50/20 rounded-xl mt-4 border border-slate-100">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-1">Operating Overheads Expenditures</span>
+          <div className="flex flex-col gap-2 p-4 bg-slate-50 rounded-[1rem] mt-4 border border-slate-100">
+            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Operating Expenses</span>
             {expenses.map((exp) => (
-              <div key={exp.id} className="flex justify-between text-slate-505 py-1 border-b border-slate-55">
-                <span>{exp.category} &middot; <strong className="font-medium text-[10px]">{exp.description}</strong></span>
-                <span className="font-mono text-right">-${exp.amount.toFixed(2)}</span>
+              <div key={exp.id} className="flex justify-between text-slate-600 border-b border-slate-200/50 pb-2 mb-2 last:mb-0 last:border-0 last:pb-0">
+                <span>{exp.category} <span className="text-slate-400 mx-1">&middot;</span> <span className="font-medium text-[12px]">{exp.description}</span></span>
+                <span className="font-mono text-right text-rose-600">-${exp.amount.toFixed(2)}</span>
               </div>
             ))}
-            <div className="flex justify-between font-semibold text-slate-705 py-1.5 border-b border-slate-100 mt-1.5">
-              <span>Total Operating Overheads Outflows</span>
+            <div className="flex justify-between font-semibold text-slate-900 pt-2 border-t border-slate-200 mt-2">
+              <span>Total Outflows</span>
               <span className="font-mono text-right text-rose-600">-${totalExpenses.toFixed(2)}</span>
             </div>
           </div>
 
-          <div className="flex justify-between font-black text-slate-850 text-sm py-4 border-t-2 border-dashed border-teal-800 flex-wrap items-center mt-5">
-            <span className="font-display">NET OPERATING YIELD AFTER EXPENDITURES (USD)</span>
-            <span className="font-mono text-right text-emerald-850 text-lg">${netProfit.toFixed(2)}</span>
+          <div className="flex justify-between font-bold text-slate-900 text-[15px] py-6 border-t-[3px] border-double border-slate-200 mt-6 flex-wrap items-center">
+            <span className="font-display">NET OPERATING YIELD</span>
+            <span className="font-mono text-right text-lg">${netProfit.toFixed(2)}</span>
           </div>
         </div>
       </section>

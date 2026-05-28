@@ -236,7 +236,7 @@ export function InventoryManager() {
   };
 
   return (
-    <div className="flex flex-col gap-6 h-[calc(100vh-130px)]">
+    <div className="flex flex-col gap-6 h-full pb-20 md:pb-0">
       
       {/* Horizontal Nav Tabs */}
       <div className="bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between select-none">

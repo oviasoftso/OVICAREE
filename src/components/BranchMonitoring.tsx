@@ -162,7 +162,7 @@ export function BranchMonitoring() {
   };
 
   return (
-    <div className="flex flex-col gap-6 h-[calc(100vh-130px)] overflow-y-auto pr-2 select-none text-xs font-sans text-slate-600">
+    <div className="flex flex-col gap-6 h-full pb-20 md:pb-0 overflow-y-auto pr-2 select-none text-xs font-sans text-slate-600">
       
       {/* Dynamic Summary Title Indicator */}
       <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">

@@ -81,7 +81,7 @@ export function CustomerDashboard() {
   };
 
   return (
-    <div className="flex flex-col gap-6 h-[calc(100vh-130px)] overflow-y-auto pr-2">
+    <div className="flex flex-col gap-6 h-full pb-20 md:pb-0 overflow-y-auto pr-2">
       
       {/* Patient Simulator selector banner (offline interactive) */}
       <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col md:flex-row gap-4 items-center justify-between select-none">

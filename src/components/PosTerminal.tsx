@@ -257,10 +257,10 @@ export function PosTerminal() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-130px)] overflow-hidden">
+    <div className="flex flex-col lg:grid lg:grid-cols-12 gap-4 lg:gap-6 h-full lg:overflow-hidden overflow-y-auto pb-20 md:pb-0">
       
       {/* LEFT PANEL: POS Cartesian Terminal (60%) */}
-      <section className="col-span-1 lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-full overflow-hidden">
+      <section className="col-span-1 lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col min-h-[500px] lg:h-full lg:overflow-hidden">
         
         {/* Cart Header Panel */}
         <div className="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
@@ -659,15 +659,46 @@ export function PosTerminal() {
           </form>
 
           {/* Regular Search Filters */}
-          <div className="relative">
-            <Search size={14} className="absolute left-3 top-2.5 text-slate-400" />
-            <input
-              type="text"
-              placeholder="Query SKU code or active drug name..."
-              value={productQuery}
-              onChange={e => setProductQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-250 focus:border-teal-700 focus:bg-white rounded-xl text-xs outline-none transition"
-            />
+          <div className="relative flex gap-2 w-full">
+            <div className="relative flex-1">
+              <Search size={14} className="absolute left-3 top-2.5 text-slate-400" />
+              <input
+                type="text"
+                placeholder="Query SKU code or active drug name..."
+                value={productQuery}
+                onChange={e => setProductQuery(e.target.value)}
+                className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-250 focus:border-teal-700 focus:bg-white rounded-xl text-xs outline-none transition"
+              />
+            </div>
+            
+            <button
+              onClick={() => {
+                const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+                if (!SpeechRecognition) {
+                  alert('Voice search is not supported in this browser. Please use Chrome or Edge.');
+                  return;
+                }
+                const recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+                
+                recognition.onresult = (event: any) => {
+                  const transcript = event.results[0][0].transcript;
+                  setProductQuery(transcript.replace(/\.$/, ''));
+                };
+                
+                recognition.onerror = () => {
+                  alert("Speech recognition failed or was blocked.");
+                };
+                
+                recognition.start();
+              }}
+              className="p-2 border border-slate-200 bg-white hover:bg-teal-50 rounded-xl text-slate-500 hover:text-teal-700 transition cursor-pointer shadow-sm flex items-center justify-center shrink-0"
+              title="Voice Search"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            </button>
           </div>
 
           {/* Categories Horizontal Tabs */}
