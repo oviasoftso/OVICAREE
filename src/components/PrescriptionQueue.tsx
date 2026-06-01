@@ -118,15 +118,18 @@ export function PrescriptionQueue() {
       <div className="flex-1 flex flex-col md:grid md:grid-cols-4 gap-4 overflow-y-auto md:overflow-hidden h-full pb-20 md:pb-0">
         
         {/* COL 1: Pending */}
-        <section className="bg-slate-50 border border-slate-150 rounded-2xl p-4 flex flex-col h-full overflow-hidden select-none">
-          <div className="flex justify-between items-center mb-4 pb-2 border-b border-slate-205">
-            <span className="font-extrabold text-slate-800 text-xs tracking-tight uppercase">1. Pending Doctor Slips</span>
-            <span className="text-[10px] font-bold font-mono px-2 py-0.5 bg-slate-200 text-slate-700 rounded-full">
+        <section className="bg-slate-100/50 border border-slate-200 rounded-3xl p-4 flex flex-col h-full overflow-hidden select-none shadow-inner">
+          <div className="flex justify-between items-center mb-5 px-1">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></div>
+              <span className="font-black text-slate-900 text-[11px] tracking-widest uppercase font-display">1. Pending Slips</span>
+            </div>
+            <span className="text-[10px] font-black font-mono px-2.5 py-1 bg-white text-teal-800 rounded-lg shadow-sm border border-slate-100">
               {activeBranchPrescriptions.filter(r => r.status === 'Pending').length}
             </span>
           </div>
 
-          <div className="flex-1 overflow-y-auto flex flex-col gap-3 min-h-[120px]">
+          <div className="flex-1 overflow-y-auto flex flex-col gap-3.5 min-h-[120px] pr-1">
             {activeBranchPrescriptions.filter(r => r.status === 'Pending').map(r => {
               const patient = patients.find(p => p.id === r.patient_id)!;
               const rcItems = prescriptionItems.filter(item => item.prescription_id === r.id);
@@ -134,16 +137,22 @@ export function PrescriptionQueue() {
                 <article
                   key={r.id}
                   onClick={() => setActivePrescription(r)}
-                  className="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-teal-700 cursor-pointer shadow-sm hover:shadow transition group flex flex-col justify-between"
+                  className="bg-white p-4 rounded-2xl border border-white hover:border-teal-500 cursor-pointer shadow-sm hover:shadow-xl transition-all group relative overflow-hidden"
                 >
+                  <div className="absolute top-0 right-0 w-16 h-16 bg-teal-50 rounded-bl-full transform translate-x-8 -translate-y-8 group-hover:translate-x-6 group-hover:-translate-y-6 transition-transform opacity-50"></div>
                   <div>
-                    <span className="text-[9px] font-bold text-slate-405 font-mono group-hover:text-teal-800">{r.prescription_number}</span>
-                    <h5 className="font-bold text-slate-800 text-xs mt-1 leading-tight group-hover:text-teal-950">{patient?.full_name || 'Generic Patient'}</h5>
-                    <div className="text-[10px] text-slate-400 mt-1">Prescriber: {r.prescriber_name}</div>
+                    <span className="text-[10px] font-black text-slate-300 font-mono group-hover:text-teal-600 transition-colors">{r.prescription_number}</span>
+                    <h5 className="font-black text-slate-900 text-sm mt-1.5 leading-tight">{patient?.full_name || 'Generic Patient'}</h5>
+                    <div className="flex items-center gap-1.5 mt-2">
+                      <User size={10} className="text-slate-400" />
+                      <span className="text-[10px] text-slate-500 font-medium">MD: {r.prescriber_name}</span>
+                    </div>
                   </div>
-                  <div className="border-t border-slate-100 mt-3 pt-2 flex items-center justify-between text-[10px] font-semibold text-slate-500">
-                    <span>{rcItems.length} medical lines</span>
-                    <ArrowRight size={13} className="text-slate-350 group-hover:translate-x-1 transition" />
+                  <div className="mt-4 pt-3 border-t border-slate-50 flex items-center justify-between">
+                    <span className="text-[10px] font-black text-teal-800 bg-teal-50 px-2 py-0.5 rounded-md">{rcItems.length} Items</span>
+                    <div className="w-6 h-6 rounded-lg bg-slate-50 flex items-center justify-center group-hover:bg-teal-500 group-hover:text-white transition-colors">
+                      <ArrowRight size={12} strokeWidth={3} />
+                    </div>
                   </div>
                 </article>
               );
@@ -152,26 +161,32 @@ export function PrescriptionQueue() {
         </section>
 
         {/* COL 2: Verifying */}
-        <section className="bg-slate-50 border border-slate-150 rounded-2xl p-4 flex flex-col h-full overflow-hidden select-none">
-          <div className="flex justify-between items-center mb-4 pb-2 border-b border-slate-205">
-            <span className="font-extrabold text-slate-800 text-xs tracking-tight uppercase">2. Verifying & Prep</span>
-            <span className="text-[10px] font-bold font-mono px-2 py-0.5 bg-slate-200 text-slate-700 rounded-full">
+        <section className="bg-slate-100/50 border border-slate-200 rounded-3xl p-4 flex flex-col h-full overflow-hidden select-none shadow-inner">
+          <div className="flex justify-between items-center mb-5 px-1">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-violet-500 animate-pulse"></div>
+              <span className="font-black text-slate-900 text-[11px] tracking-widest uppercase font-display">2. Verifying</span>
+            </div>
+            <span className="text-[10px] font-black font-mono px-2.5 py-1 bg-white text-violet-800 rounded-lg shadow-sm border border-slate-100">
               {activeBranchPrescriptions.filter(r => r.status === 'Verifying').length}
             </span>
           </div>
 
-          <div className="flex-1 overflow-y-auto flex flex-col gap-3 min-h-[120px]">
+          <div className="flex-1 overflow-y-auto flex flex-col gap-3.5 min-h-[120px] pr-1">
             {activeBranchPrescriptions.filter(r => r.status === 'Verifying').map(r => {
               const patient = patients.find(p => p.id === r.patient_id)!;
               return (
                 <article
                   key={r.id}
                   onClick={() => setActivePrescription(r)}
-                  className="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-violet-700 cursor-pointer shadow-sm hover:shadow transition group flex flex-col"
+                  className="bg-white p-4 rounded-2xl border border-white hover:border-violet-500 cursor-pointer shadow-sm hover:shadow-xl transition-all group"
                 >
-                  <span className="text-[9px] font-bold text-violet-700 font-mono">{r.prescription_number}</span>
-                  <h5 className="font-bold text-slate-800 text-xs mt-1 leading-tight">{patient?.full_name}</h5>
-                  <div className="text-[10px] text-slate-400 mt-1">Checking allergies...</div>
+                  <span className="text-[10px] font-black text-violet-300 font-mono">{r.prescription_number}</span>
+                  <h5 className="font-black text-slate-900 text-sm mt-1.5 leading-tight">{patient?.full_name}</h5>
+                  <div className="flex items-center gap-2 mt-3 text-violet-600">
+                    <ShieldAlert size={12} className="animate-bounce" />
+                    <span className="text-[10px] font-black uppercase tracking-wider">Safety Scan...</span>
+                  </div>
                 </article>
               );
             })}
@@ -179,28 +194,32 @@ export function PrescriptionQueue() {
         </section>
 
         {/* COL 3: Dispensing Ready */}
-        <section className="bg-slate-50 border border-slate-150 rounded-2xl p-4 flex flex-col h-full overflow-hidden select-none">
-          <div className="flex justify-between items-center mb-4 pb-2 border-b border-slate-205">
-            <span className="font-extrabold text-slate-800 text-xs tracking-tight uppercase">3. Dispensing Ready</span>
-            <span className="text-[10px] font-bold font-mono px-2 py-0.5 bg-slate-200 text-slate-700 rounded-full">
+        <section className="bg-slate-100/50 border border-slate-200 rounded-3xl p-4 flex flex-col h-full overflow-hidden select-none shadow-inner">
+          <div className="flex justify-between items-center mb-5 px-1">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+              <span className="font-black text-slate-900 text-[11px] tracking-widest uppercase font-display">3. Ready</span>
+            </div>
+            <span className="text-[10px] font-black font-mono px-2.5 py-1 bg-white text-emerald-800 rounded-lg shadow-sm border border-slate-100">
               {activeBranchPrescriptions.filter(r => r.status === 'Dispensing').length}
             </span>
           </div>
 
-          <div className="flex-1 overflow-y-auto flex flex-col gap-3 min-h-[120px]">
+          <div className="flex-1 overflow-y-auto flex flex-col gap-3.5 min-h-[120px] pr-1">
             {activeBranchPrescriptions.filter(r => r.status === 'Dispensing').map(r => {
               const patient = patients.find(p => p.id === r.patient_id)!;
               return (
                 <article
                   key={r.id}
                   onClick={() => setActivePrescription(r)}
-                  className="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-emerald-650 cursor-pointer shadow-sm hover:shadow transition group flex flex-col"
+                  className="bg-white p-4 rounded-2xl border border-white hover:border-emerald-500 cursor-pointer shadow-sm hover:shadow-xl transition-all group"
                 >
-                  <span className="text-[9px] font-bold text-emerald-700 font-mono">{r.prescription_number}</span>
-                  <h5 className="font-bold text-slate-800 text-xs mt-1">{patient?.full_name}</h5>
-                  <span className="text-[9px] font-bold text-emerald-850 bg-emerald-50 px-1.5 py-0.5 rounded uppercase mt-2 w-auto max-w-[100px] text-center">
-                    Collect Ready
-                  </span>
+                  <span className="text-[10px] font-black text-emerald-300 font-mono">{r.prescription_number}</span>
+                  <h5 className="font-black text-slate-900 text-sm mt-1.5">{patient?.full_name}</h5>
+                  <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-100">
+                    <CheckCircle2 size={10} />
+                    <span className="text-[9px] font-black uppercase tracking-widest">Ready for Pick</span>
+                  </div>
                 </article>
               );
             })}
@@ -208,25 +227,30 @@ export function PrescriptionQueue() {
         </section>
 
         {/* COL 4: Completed */}
-        <section className="bg-slate-50 border border-slate-150 rounded-2xl p-4 flex flex-col h-full overflow-hidden select-none">
-          <div className="flex justify-between items-center mb-4 pb-2 border-b border-slate-205">
-            <span className="font-extrabold text-slate-800 text-xs tracking-tight uppercase">4. Completed / Handover</span>
-            <span className="text-[10px] font-bold font-mono px-2 py-0.5 bg-slate-200 text-slate-700 rounded-full">
+        <section className="bg-slate-100/50 border border-slate-200 rounded-3xl p-4 flex flex-col h-full overflow-hidden select-none shadow-inner opacity-80">
+          <div className="flex justify-between items-center mb-5 px-1">
+            <div className="flex items-center gap-2 text-slate-400">
+              <Lock size={12} />
+              <span className="font-black text-[11px] tracking-widest uppercase font-display">4. Completed</span>
+            </div>
+            <span className="text-[10px] font-black font-mono px-2.5 py-1 bg-white text-slate-400 rounded-lg shadow-sm border border-slate-100">
               {activeBranchPrescriptions.filter(r => r.status === 'Completed').length}
             </span>
           </div>
 
-          <div className="flex-1 overflow-y-auto flex flex-col gap-3 min-h-[120px]">
+          <div className="flex-1 overflow-y-auto flex flex-col gap-3.5 min-h-[120px] pr-1">
             {activeBranchPrescriptions.filter(r => r.status === 'Completed').map(r => {
               const patient = patients.find(p => p.id === r.patient_id)!;
               return (
                 <article
                   key={r.id}
-                  className="bg-white p-3.5 rounded-xl border border-slate-100 opacity-70 flex flex-col"
+                  className="bg-slate-50/50 p-4 rounded-2xl border border-slate-200/50 grayscale flex flex-col shadow-sm"
                 >
-                  <span className="text-[9px] font-mono text-slate-400">{r.prescription_number}</span>
-                  <h5 className="font-bold text-slate-700 text-xs mt-1">{patient?.full_name}</h5>
-                  <div className="text-[10px] text-slate-400 mt-2">Dispensed by: {r.dispensed_by || 'Albert Mutasa'}</div>
+                  <span className="text-[9px] font-black text-slate-400 font-mono tracking-tighter">{r.prescription_number}</span>
+                  <h5 className="font-bold text-slate-500 text-sm mt-1">{patient?.full_name}</h5>
+                  <div className="text-[10px] text-slate-400 mt-2 font-medium bg-white px-2 py-1 rounded border border-slate-100 w-fit">
+                    Dispensed by: {r.dispensed_by || 'Staff'}
+                  </div>
                 </article>
               );
             })}

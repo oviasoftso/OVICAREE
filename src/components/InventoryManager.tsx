@@ -16,8 +16,19 @@ import {
   ChevronRight,
   UserCheck2,
   Lock,
-  X
+  X,
+  BarChart3
 } from 'lucide-react';
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  Cell
+} from 'recharts';
 import { useApp } from '../context/AppContext';
 import { Product, InventoryItem, Supplier, PurchaseOrder, InterBranchTransfer } from '../types';
 
@@ -407,43 +418,73 @@ export function InventoryManager() {
               </p>
             </div>
 
-            <div className="flex-1 overflow-y-auto w-full p-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                <article className="border border-rose-100 bg-rose-50/25 p-5 rounded-2xl">
-                  <span className="text-2xl mb-1.5 block">⚠️</span>
-                  <div className="text-2xl font-black text-rose-700 font-mono">
-                    {expiryAnalyticList.filter(item => item.daysLeft <= 0).length}
+            <div className="flex-1 overflow-y-auto w-full p-6 space-y-8">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                {/* Visual Analytics */}
+                <section className="lg:col-span-8 bg-slate-50/50 rounded-3xl p-6 border border-slate-100">
+                  <div className="flex items-center justify-between mb-6">
+                    <h4 className="font-black text-slate-900 text-[11px] tracking-widest uppercase flex items-center gap-2">
+                      <BarChart3 size={14} className="text-teal-600" />
+                      Expiry Risk Profile
+                    </h4>
                   </div>
-                  <h4 className="font-bold text-rose-950 text-xs mt-1">Expired Batches (Critical Alert)</h4>
-                  <p className="text-[10px] text-rose-800/80 leading-normal mt-1">
-                    Immediately segregate and raise manual stock deductions to log disposals under auditing regulations.
-                  </p>
-                </article>
+                  <div className="h-[220px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={[
+                        { name: 'Expired', count: expiryAnalyticList.filter(i => i.daysLeft <= 0).length, color: '#f43f5e' },
+                        { name: '< 30d', count: expiryAnalyticList.filter(i => i.daysLeft > 0 && i.daysLeft <= 30).length, color: '#fb923c' },
+                        { name: '< 90d', count: expiryAnalyticList.filter(i => i.daysLeft > 30 && i.daysLeft <= 90).length, color: '#facc15' },
+                        { name: 'Healthy', count: expiryAnalyticList.filter(i => i.daysLeft > 90).length, color: '#10b981' },
+                      ]}>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                        <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fontSize: 10, fill: '#64748b', fontWeight: 600}} />
+                        <YAxis axisLine={false} tickLine={false} tick={{fontSize: 10, fill: '#64748b', fontWeight: 600}} />
+                        <Tooltip
+                          cursor={{fill: '#f1f5f9'}}
+                          contentStyle={{borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)', fontSize: '11px', fontWeight: 700}}
+                        />
+                        <Bar dataKey="count" radius={[6, 6, 0, 0]}>
+                          {
+                            [1,2,3,4].map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={['#f43f5e', '#fb923c', '#facc15', '#10b981'][index]} />
+                            ))
+                          }
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                </section>
 
-                <article className="border border-amber-100 bg-amber-50/25 p-5 rounded-2xl">
-                  <span className="text-2xl mb-1.5 block">📅</span>
-                  <div className="text-2xl font-black text-amber-700 font-mono">
-                    {expiryAnalyticList.filter(item => item.daysLeft > 0 && item.daysLeft <= 90).length}
-                  </div>
-                  <h4 className="font-bold text-amber-950 text-xs mt-1">Expiring within 90 Days</h4>
-                  <p className="text-[10px] text-amber-800/80 leading-normal mt-1">
-                    Mark with neon highlights or run priority POS discounts to deplete stock before chemical waste dates are met.
-                  </p>
-                </article>
+                <div className="lg:col-span-4 flex flex-col gap-4">
+                  <article className="border border-rose-100 bg-white p-5 rounded-2xl shadow-sm">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-8 h-8 rounded-lg bg-rose-50 flex items-center justify-center text-rose-600 font-black">!</div>
+                      <h4 className="font-bold text-slate-800 text-xs uppercase tracking-tight">Critical Waste</h4>
+                    </div>
+                    <div className="text-3xl font-black text-rose-600 font-mono">
+                      {expiryAnalyticList.filter(item => item.daysLeft <= 0).length}
+                    </div>
+                    <p className="text-[10px] text-slate-400 font-medium leading-relaxed mt-1">
+                      Batches that have reached or passed their chemical stability limit.
+                    </p>
+                  </article>
 
-                <article className="border border-emerald-100 bg-emerald-50/25 p-5 rounded-2xl">
-                  <span className="text-2xl mb-1.5 block">🛡️</span>
-                  <div className="text-2xl font-black text-emerald-700 font-mono">
-                    {expiryAnalyticList.filter(item => item.daysLeft > 90).length}
-                  </div>
-                  <h4 className="font-bold text-emerald-950 text-xs mt-1">Healthy Expiry Profiles</h4>
-                  <p className="text-[10px] text-emerald-800/80 leading-normal mt-1">
-                    Normal operations. Long shelf life guaranteed across active therapeutic antibiotic compounds.
-                  </p>
-                </article>
+                  <article className="border border-amber-100 bg-white p-5 rounded-2xl shadow-sm">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600 font-black">?</div>
+                      <h4 className="font-bold text-slate-800 text-xs uppercase tracking-tight">Near Expiry</h4>
+                    </div>
+                    <div className="text-3xl font-black text-amber-600 font-mono">
+                      {expiryAnalyticList.filter(item => item.daysLeft > 0 && item.daysLeft <= 90).length}
+                    </div>
+                    <p className="text-[10px] text-slate-400 font-medium leading-relaxed mt-1">
+                      Items expiring within the next 90 days. Prioritize dispensing.
+                    </p>
+                  </article>
+                </div>
               </div>
 
-              <h4 className="font-extrabold text-slate-800 text-xs uppercase tracking-wider mb-3">Expiring Batches Audit History</h4>
+              <h4 className="font-black text-slate-900 text-[11px] tracking-widest uppercase px-1">Detailed Batch Audit</h4>
               
               <table className="w-full text-left border-collapse text-xs border border-slate-100 rounded-xl overflow-hidden shadow-sm">
                 <thead>

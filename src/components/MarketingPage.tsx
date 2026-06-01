@@ -1,5 +1,6 @@
 import React from 'react';
-import { Activity, Shield, Users, Layers, Award, Terminal, TrendingUp, ChevronRight } from 'lucide-react';
+import { Activity, Shield, Users, Layers, Award, Terminal, TrendingUp, ChevronRight, Sparkles } from 'lucide-react';
+import { motion } from 'motion/react';
 
 interface MarketingPageProps {
   onStart: (role?: string) => void;
@@ -36,47 +37,77 @@ export function MarketingPage({ onStart }: MarketingPageProps) {
       </nav>
 
       {/* Hero Section */}
-      <header className="max-w-7xl mx-auto px-6 pt-16 pb-20 text-center relative z-10">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-100/50 text-teal-800 text-xs font-semibold uppercase tracking-wider mb-6 animate-pulse">
-          <Award size={14} className="text-teal-600" /> Premium Healthcare Management Suite
-        </div>
-        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-800 max-w-4xl mx-auto leading-[1.1] mb-6 font-display">
-          Intelligent Pharmacy.<br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-800 to-teal-500">
-            Healthier Communities.
-          </span>
-        </h1>
-        <p className="text-slate-500 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
-          OviCare transforms pharmaceutical operations with point-of-sale efficiency, multi-branch stock reconciliation, predictive expiry dates, and fully functional offline capability.
-        </p>
+      <header className="max-w-7xl mx-auto px-6 pt-24 pb-32 text-center relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-50 border border-teal-100 text-teal-800 text-xs font-black uppercase tracking-[0.2em] mb-8 shadow-sm"
+        >
+          <Sparkles size={14} className="text-teal-600 fill-teal-600" /> Next-Gen Healthcare Ecosystem
+        </motion.div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-5xl md:text-8xl font-black tracking-tighter text-slate-900 max-w-5xl mx-auto leading-[0.9] mb-8 font-display"
+        >
+          Pharmacy OS for <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-br from-teal-900 via-teal-600 to-emerald-500">
+            Modern Clinics.
+          </span>
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-slate-500 text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed font-medium"
+        >
+          OviCare bridges the gap between pharmaceutical logistics and clinical excellence with AI-driven dispensing, multi-node sync, and offline resilience.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-24"
+        >
           <button
             onClick={() => onStart('manager')}
-            className="w-full sm:w-auto px-8 py-4 bg-teal-800 hover:bg-teal-700 text-white font-bold rounded-xl shadow-xl shadow-teal-900/10 hover:shadow-2xl transition-all hover:-translate-y-0.5 max-w-xs text-sm"
+            className="w-full sm:w-auto px-10 py-5 bg-teal-900 hover:bg-teal-950 text-white font-black rounded-2xl shadow-2xl shadow-teal-900/30 hover:shadow-teal-900/40 transition-all hover:-translate-y-1 max-w-xs text-sm uppercase tracking-widest flex items-center gap-2 group cursor-pointer"
           >
             Launch System Demo
+            <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
           </button>
           <button
             onClick={() => onStart('customer')}
-            className="w-full sm:w-auto px-8 py-4 bg-white border border-slate-200 text-slate-700 hover:text-teal-800 font-bold rounded-xl shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5 max-w-xs text-sm"
+            className="w-full sm:w-auto px-10 py-5 bg-white border-2 border-slate-100 text-slate-900 hover:border-teal-500 font-black rounded-2xl shadow-sm hover:shadow-xl transition-all hover:-translate-y-1 max-w-xs text-sm uppercase tracking-widest cursor-pointer"
           >
-            Access Customer Portal
+            Patient Portal
           </button>
-        </div>
+        </motion.div>
 
         {/* Dynamic Static Counter Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
           {[
-            { metric: '500+', label: 'Active Pharmacies' },
-            { metric: '2M+', label: 'Prescriptions Dispensed' },
-            { metric: '100%', label: 'Offline Resiliency' },
-            { metric: '4.9★', label: 'Average Trust Rating' }
+            { metric: '500+', label: 'Clinical Nodes', icon: <Activity size={20} /> },
+            { metric: '2M+', label: 'RX Dispensed', icon: <TrendingUp size={20} /> },
+            { metric: '100%', label: 'Offline Uptime', icon: <Shield size={20} /> },
+            { metric: '4.9★', label: 'Trust Rating', icon: <Award size={20} /> }
           ].map((stat, i) => (
-            <div key={i} className="bg-white/80 border border-slate-100 p-6 rounded-2xl shadow-sm backdrop-blur-sm">
-              <div className="text-3xl font-extrabold text-teal-800 font-display mb-1">{stat.metric}</div>
-              <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">{stat.label}</div>
-            </div>
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 + (i * 0.1) }}
+              className="bg-white border border-slate-100 p-8 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all group"
+            >
+              <div className="text-teal-600 mb-4 flex justify-center group-hover:scale-110 transition-transform">{stat.icon}</div>
+              <div className="text-4xl font-black text-slate-900 font-display mb-1 tracking-tighter">{stat.metric}</div>
+              <div className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">{stat.label}</div>
+            </motion.div>
           ))}
         </div>
       </header>
@@ -89,108 +120,67 @@ export function MarketingPage({ onStart }: MarketingPageProps) {
             <p className="text-slate-500 text-sm">Every element designed on clean, high-contrast visual foundations to support quick workflows under busy clinical conditions.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* 1. Core Pharmacy */}
-            <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center mb-6">
-                  <Activity size={22} />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                icon: <Activity size={22} />,
+                color: "bg-violet-50 text-violet-600",
+                title: "1. Core Pharmacy Operations",
+                items: ["E-Prescribing (e-Rx)", "Barcoded Verification", "Drug Interaction Engine", "Dosage Safety Calculator", "Automated Labeling", "Compound Mixer"]
+              },
+              {
+                icon: <Layers size={22} />,
+                color: "bg-orange-50 text-orange-600",
+                title: "2. Inventory & Supply Chain",
+                items: ["Real-Time Stock Audit", "Smart Auto-Reordering", "Expiry Date Sentinel", "Batch & Lot Tracking", "Multi-Warehouse Sync", "Supplier Hub"]
+              },
+              {
+                icon: <Users size={22} />,
+                color: "bg-pink-50 text-pink-600",
+                title: "3. Patient Care & CRM",
+                items: ["Unified Profiles", "Refill Reminders", "Patient Portal", "Medication Sync", "Loyalty & Rewards", "Health Promotions"]
+              },
+              {
+                icon: <Terminal size={22} />,
+                color: "bg-emerald-50 text-emerald-700",
+                title: "4. POS & Financials",
+                items: ["Flexible Billing", "Insurance Adjudication", "A/R Ledger", "Cash Drawer Tracking", "Tax & Discount Engine", "Split Payments"]
+              },
+              {
+                icon: <Shield size={22} />,
+                color: "bg-blue-50 text-blue-600",
+                title: "5. Compliance & Security",
+                items: ["Controlled Substances", "Immutable Audit Logs", "Role-Based Access", "Data Encryption", "Automated Backups", "Federal Reporting"]
+              },
+              {
+                icon: <TrendingUp size={22} />,
+                color: "bg-teal-50 text-teal-800",
+                title: "6. Intelligence & Reporting",
+                items: ["Financial Dashboards", "Sales Forecasting", "Staff Metrics", "Profit Margin Analysis", "Inventory Turnover", "Tax Reports"]
+              }
+            ].map((feature, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                className="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm hover:shadow-xl transition-all flex flex-col group"
+              >
+                <div className={`w-14 h-14 rounded-2xl ${feature.color} flex items-center justify-center mb-8 shadow-sm group-hover:scale-110 transition-transform`}>
+                  {feature.icon}
                 </div>
-                <h3 className="text-lg font-bold text-slate-800 mb-4 font-display">1. Core Pharmacy Operations & Dispensing</h3>
-                <ul className="text-slate-500 text-[13px] leading-relaxed space-y-2">
-                  <li><strong className="text-slate-700">E-Prescribing (e-Rx):</strong> Receives electronic scripts securely from doctors.</li>
-                  <li><strong className="text-slate-700">Barcoded Verification:</strong> Scans physical bottles to prevent dispensing errors.</li>
-                  <li><strong className="text-slate-700">Drug Interaction Engine:</strong> Flags dangerous drug-to-drug and drug-to-allergy conflicts.</li>
-                  <li><strong className="text-slate-700">Dosage Safety Calculator:</strong> Cross-checks safe limits based on patient vitals.</li>
-                  <li><strong className="text-slate-700">Automated Labeling:</strong> Prints custom usage instructions and warning labels.</li>
-                  <li><strong className="text-slate-700">Compound Medication Mixer:</strong> Calculates precise ingredient ratios for custom recipes.</li>
+                <h3 className="text-xl font-black text-slate-900 mb-6 font-display">{feature.title}</h3>
+                <ul className="text-slate-500 text-[13px] leading-relaxed space-y-3 font-medium">
+                  {feature.items.map((item, i) => (
+                    <li key={i} className="flex items-center gap-2">
+                      <div className="w-1.5 h-1.5 rounded-full bg-slate-200"></div>
+                      {item}
+                    </li>
+                  ))}
                 </ul>
-              </div>
-            </div>
-
-            {/* 2. Inventory */}
-            <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center mb-6">
-                  <Layers size={22} />
-                </div>
-                <h3 className="text-lg font-bold text-slate-800 mb-4 font-display">2. Advanced Inventory & Supply Chain</h3>
-                <ul className="text-slate-500 text-[13px] leading-relaxed space-y-2">
-                  <li><strong className="text-slate-700">Real-Time Stock Audit:</strong> Logs inventory movement instantly across all shelves.</li>
-                  <li><strong className="text-slate-700">Smart Auto-Reordering:</strong> Places vendor orders automatically using predictive demand patterns.</li>
-                  <li><strong className="text-slate-700">Expiry Date Sentinel:</strong> Triggers early alerts to liquidate expiring stock.</li>
-                  <li><strong className="text-slate-700">Batch & Lot Tracking:</strong> Isolates specific batches instantly for manufacturing recalls.</li>
-                  <li><strong className="text-slate-700">Multi-Warehouse Sync:</strong> Manages inventory sharing between multiple branch locations.</li>
-                  <li><strong className="text-slate-700">Supplier Hub:</strong> Tracks vendor delivery speeds, pricing, and fill rates.</li>
-                </ul>
-              </div>
-            </div>
-
-            {/* 3. CRM */}
-            <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center mb-6">
-                  <Users size={22} />
-                </div>
-                <h3 className="text-lg font-bold text-slate-800 mb-4 font-display">3. Patient Care & CRM</h3>
-                <ul className="text-slate-500 text-[13px] leading-relaxed space-y-2">
-                  <li><strong className="text-slate-700">Unified Profiles:</strong> Centralizes medical history, allergies, and insurance files.</li>
-                  <li><strong className="text-slate-700">Refill Reminders:</strong> Sends SMS or email alerts before medication runs out.</li>
-                  <li><strong className="text-slate-700">Patient Portal:</strong> Allows customers to request refills via web or app.</li>
-                  <li><strong className="text-slate-700">Medication Sync:</strong> Aligns multiple chronic prescriptions to one monthly pickup date.</li>
-                  <li><strong className="text-slate-700">Loyalty & Rewards:</strong> Manages points, tier rewards, and targeted health promotions.</li>
-                </ul>
-              </div>
-            </div>
-
-            {/* 4. POS */}
-            <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-6">
-                  <Terminal size={22} />
-                </div>
-                <h3 className="text-lg font-bold text-slate-800 mb-4 font-display">4. Point of Sale (POS) & Financial Management</h3>
-                <ul className="text-slate-500 text-[13px] leading-relaxed space-y-2">
-                  <li><strong className="text-slate-700">Flexible Billing:</strong> Processes cash, cards, mobile wallets, and split-payments.</li>
-                  <li><strong className="text-slate-700">Insurance Adjudication:</strong> Submits claims instantly to calculate exact customer co-pays.</li>
-                  <li><strong className="text-slate-700">A/R Ledger:</strong> Tracks corporate client tabs and outstanding facility invoices.</li>
-                  <li><strong className="text-slate-700">Cash Drawer Tracking:</strong> Logs cash drops, shifts, and discrepancies per employee.</li>
-                  <li><strong className="text-slate-700">Tax & Discount Engine:</strong> Applies local sales taxes and promotional discounts automatically.</li>
-                </ul>
-              </div>
-            </div>
-
-            {/* 5. Security */}
-            <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
-                  <Shield size={22} />
-                </div>
-                <h3 className="text-lg font-bold text-slate-800 mb-4 font-display">5. Regulatory Compliance & Enterprise Security</h3>
-                <ul className="text-slate-500 text-[13px] leading-relaxed space-y-2">
-                  <li><strong className="text-slate-700">Controlled Substances:</strong> Logs narcotics strictly to satisfy federal reporting.</li>
-                  <li><strong className="text-slate-700">Immutable Audit Logs:</strong> Tracks every system click, edit, and deletion.</li>
-                  <li><strong className="text-slate-700">Role-Based Access:</strong> Restricts data access strictly by staff job title.</li>
-                  <li><strong className="text-slate-700">Data Encryption:</strong> Protects patient records at rest and during transmission.</li>
-                  <li><strong className="text-slate-700">Automated Backups:</strong> Saves system data to secure cloud servers hourly.</li>
-                </ul>
-              </div>
-            </div>
-
-            {/* 6. Reporting */}
-            <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-teal-50 text-teal-800 flex items-center justify-center mb-6">
-                  <TrendingUp size={22} />
-                </div>
-                <h3 className="text-lg font-bold text-slate-800 mb-4 font-display">6. Business Intelligence & Reporting</h3>
-                <ul className="text-slate-500 text-[13px] leading-relaxed space-y-2">
-                  <li><strong className="text-slate-700">Financial Dashboards:</strong> Generates instant profit margin, revenue, and tax reports.</li>
-                  <li><strong className="text-slate-700">Sales Forecasting:</strong> Predicts future inventory needs based on historical trends.</li>
-                  <li><strong className="text-slate-700">Staff Metrics:</strong> Tracks prescription processing speeds and error rates per chemist.</li>
-                </ul>
-              </div>
-            </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

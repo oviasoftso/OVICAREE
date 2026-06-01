@@ -15,8 +15,18 @@ import {
   AlertTriangle,
   ClipboardList,
   Sparkles,
-  Award
+  Award,
+  BarChart3
 } from 'lucide-react';
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer
+} from 'recharts';
 import { useApp } from './context/AppContext';
 import { MarketingPage } from './components/MarketingPage';
 import { Sidebar } from './components/Sidebar';
@@ -187,66 +197,106 @@ export default function App() {
 
                 </div>
 
-                {/* Grid 2 Column Shortcuts and information */}
+                {/* Grid 2 Column Charts and Shortcuts */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 select-none mt-2">
                   
-                  {/* Left side checklist shortcuts (7 columns) */}
-                  <section className="col-span-1 lg:col-span-7 bg-white border border-slate-100 rounded-[1.5rem] p-8 shadow-sm">
+                  {/* Left side Sales Chart (7 columns) */}
+                  <section className="col-span-1 lg:col-span-7 bg-white border border-slate-100 rounded-[1.5rem] p-6 shadow-sm flex flex-col">
+                    <div className="flex items-center justify-between mb-6">
+                      <h4 className="font-semibold text-slate-900 text-sm font-display flex items-center gap-2">
+                        <BarChart3 size={16} className="text-teal-600" />
+                        7-Day Sales Performance
+                      </h4>
+                      <div className="flex items-center gap-4 text-[11px] font-bold text-slate-400">
+                        <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-teal-500"></span> Revenue</span>
+                      </div>
+                    </div>
+
+                    <div className="flex-1 min-h-[240px]">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <AreaChart data={(() => {
+                          const last7Days = [...Array(7)].map((_, i) => {
+                            const d = new Date();
+                            d.setDate(d.getDate() - (6 - i));
+                            return d.toISOString().split('T')[0];
+                          });
+
+                          return last7Days.map(date => {
+                            const daySales = sales.filter(s => s.sale_date.startsWith(date));
+                            return {
+                              date: new Date(date).toLocaleDateString('en-US', { weekday: 'short' }),
+                              amount: daySales.reduce((sum, s) => sum + s.total_amount, 0)
+                            };
+                          });
+                        })()}>
+                          <defs>
+                            <linearGradient id="colorAmount" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="#14b8a6" stopOpacity={0.1}/>
+                              <stop offset="95%" stopColor="#14b8a6" stopOpacity={0}/>
+                            </linearGradient>
+                          </defs>
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                          <XAxis
+                            dataKey="date"
+                            axisLine={false}
+                            tickLine={false}
+                            tick={{fontSize: 10, fill: '#94a3b8', fontWeight: 600}}
+                            dy={10}
+                          />
+                          <YAxis
+                            axisLine={false}
+                            tickLine={false}
+                            tick={{fontSize: 10, fill: '#94a3b8', fontWeight: 600}}
+                            tickFormatter={(value) => `$${value}`}
+                          />
+                          <Tooltip
+                            contentStyle={{borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)', fontSize: '12px'}}
+                            itemStyle={{fontWeight: 700, color: '#0f172a'}}
+                          />
+                          <Area
+                            type="monotone"
+                            dataKey="amount"
+                            stroke="#14b8a6"
+                            strokeWidth={3}
+                            fillOpacity={1}
+                            fill="url(#colorAmount)"
+                          />
+                        </AreaChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </section>
+
+                  {/* Right side Shortcuts (5 columns) */}
+                  <section className="col-span-1 lg:col-span-5 bg-white border border-slate-100 rounded-[1.5rem] p-6 shadow-sm flex flex-col">
                     <h4 className="font-semibold text-slate-900 text-sm font-display mb-6">
-                      Quick Actions
+                      Quick Operations
                     </h4>
                     
-                    <div className="flex flex-col gap-3">
+                    <div className="flex flex-col gap-2">
                       {[
-                        { title: 'Open Point-of-Sale Checkout', desc: 'Acquire cash/card, calculate tax code, print thermal receipt.', view: 'pos' },
-                        { title: 'Prescription Slips Dispensing Slips', desc: 'Scan clinical penicillin check allergies interactions diagnostics.', view: 'prescriptions' },
-                        { title: 'Active Expiry Dates Calendar', desc: 'Determine batch critical alert chemical dates within 90 days.', view: 'inventory' },
-                        { title: 'Synchronize Settings & diagnostics', desc: 'Download local database backups offline configuration codes.', view: 'settings' }
+                        { title: 'Launch POS Terminal', desc: 'Acquire cash/card, calculate tax code, print receipt.', view: 'pos', color: 'bg-teal-50 text-teal-700' },
+                        { title: 'Dispense Prescriptions', desc: 'Scan clinical slips, check allergies & interactions.', view: 'prescriptions', color: 'bg-indigo-50 text-indigo-700' },
+                        { title: 'Inventory Audit', desc: 'Determine batch critical alerts & stock reconciliation.', view: 'inventory', color: 'bg-amber-50 text-amber-700' },
+                        { title: 'Patient Records', desc: 'Unified clinical EHR profiles & medical history.', view: 'patients', color: 'bg-rose-50 text-rose-700' }
                       ].map((action, idx) => (
                         <div
                           key={idx}
                           onClick={() => setActiveView(action.view)}
-                          className="p-4 rounded-xl hover:bg-slate-50 cursor-pointer flex justify-between items-center transition group border border-transparent hover:border-slate-100"
+                          className="p-3.5 rounded-2xl hover:bg-slate-50 cursor-pointer flex items-center gap-4 transition group border border-transparent hover:border-slate-100 shadow-sm hover:shadow-md"
                         >
-                          <div>
-                            <h5 className="font-semibold text-slate-900 text-[13px]">{action.title}</h5>
-                            <p className="text-[11px] text-slate-500 mt-1 font-medium">{action.desc}</p>
+                          <div className={`w-10 h-10 rounded-xl ${action.color} flex items-center justify-center transition-transform group-hover:scale-110`}>
+                            {idx === 0 && <ShoppingBag size={18} />}
+                            {idx === 1 && <FileSpreadsheet size={18} />}
+                            {idx === 2 && <Boxes size={18} />}
+                            {idx === 3 && <Users size={18} />}
                           </div>
-                          <div className="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-white border border-transparent group-hover:border-slate-200 flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0">
-                            <ArrowRight size={14} className="text-slate-900" />
+                          <div className="flex-1">
+                            <h5 className="font-bold text-slate-900 text-[13px]">{action.title}</h5>
+                            <p className="text-[11px] text-slate-500 font-medium leading-tight">{action.desc}</p>
                           </div>
+                          <ArrowRight size={14} className="text-slate-300 group-hover:text-slate-900 transition-transform group-hover:translate-x-1" />
                         </div>
                       ))}
-                    </div>
-                  </section>
-
-                  {/* Right side educational summary references (5 columns) */}
-                  <section className="col-span-1 lg:col-span-5 bg-white border border-slate-100 rounded-[1.5rem] p-8 shadow-sm flex flex-col">
-                    <div className="flex flex-col gap-5 h-full justify-between">
-                      <div>
-                        <h4 className="font-semibold text-slate-900 text-sm font-display flex items-center gap-2 mb-4">
-                          <Sparkles size={16} className="text-slate-400" />
-                          Role Policies handbook
-                        </h4>
-                        <p className="text-[13px] text-slate-500 leading-relaxed font-medium">
-                          OviCare runs built-in role containment boundaries protecting critical medications database records depending on login attributes.
-                        </p>
-                      </div>
-
-                      <div className="bg-slate-50 rounded-2xl p-5 flex flex-col gap-4">
-                        <div className="text-[12px] text-slate-700 font-medium leading-relaxed">
-                          <span className="font-semibold text-slate-900 block mb-1">Administrators / Directors</span>
-                          Complete ledger charts financial stats, custom tax config, staff reassignments.
-                        </div>
-                        <div className="text-[12px] text-slate-700 font-medium leading-relaxed">
-                          <span className="font-semibold text-slate-900 block mb-1">Pharmacist Dispenser</span>
-                          Validate allergy collisions drug interactions on active prescription doctor slips.
-                        </div>
-                        <div className="text-[12px] text-slate-700 font-medium leading-relaxed">
-                          <span className="font-semibold text-slate-900 block mb-1">Cashier Operators</span>
-                          Point of sale check out queue registers only lock controlled items checks.
-                        </div>
-                      </div>
                     </div>
                   </section>
 
