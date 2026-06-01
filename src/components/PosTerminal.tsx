@@ -2,16 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   Search,
   Users,
-  Grid,
-  TrendingDown,
   Printer,
   X,
-  CreditCard,
-  Plus,
-  Minus,
-  Trash2,
   Bookmark,
-  Sparkles,
   AlertTriangle,
   History,
   Phone,
@@ -20,9 +13,13 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Product, Patient, Prescription } from '../types';
+import { CartItem } from './pos/CartItem';
+import { ProductCard } from './pos/ProductCard';
+import { CheckoutSummary } from './pos/CheckoutSummary';
 
 export function PosTerminal() {
   const {
+    currentProfile,
     currentBranch,
     inventory,
     products,
@@ -467,166 +464,93 @@ export function PosTerminal() {
         )}
 
         {/* Shopping Cart List Operations Area */}
-        <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-3 min-h-[140px]">
+        <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-4 min-h-[140px] bg-slate-50/30">
           {cart.length === 0 ? (
             <div className="flex-1 flex flex-col items-center justify-center text-center text-slate-400 p-8">
-              <div className="text-3xl mb-2">📥</div>
-              <h5 className="font-extrabold text-slate-700 font-display text-sm">Receipt is Vacant</h5>
-              <p className="text-xs max-w-xs mt-1 leading-normal">
-                Click on products on the right or type a SKU to add medicinal items and begin cashier checkout.
+              <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mb-4 text-2xl">📥</div>
+              <h5 className="font-extrabold text-slate-700 font-display text-sm uppercase tracking-wider">Cart is Empty</h5>
+              <p className="text-xs max-w-[200px] mt-2 leading-relaxed font-medium">
+                Select products from the catalog to build a medical dispensing receipt.
               </p>
             </div>
           ) : (
             cart.map(item => (
-              <article key={item.id} className="p-3 border border-slate-100 rounded-xl hover:border-slate-200 flex items-center justify-between transition-all bg-white shadow-sm">
-                <div className="flex items-center gap-3">
-                  <div className="font-extrabold text-xs px-2 py-1.5 rounded bg-slate-50 font-mono text-teal-800 border border-slate-100">
-                    {item.inventory.batch_number}
-                  </div>
-                  <div>
-                    <h5 className="font-bold text-slate-800 text-xs flex items-center gap-1.5 leading-tight">
-                      {item.product.name}
-                      {item.product.requires_prescription && (
-                        <span className="text-[9px] font-bold text-violet-600 bg-violet-50 px-1 rounded">Rx</span>
-                      )}
-                    </h5>
-                    <div className="text-[10px] text-slate-400 mt-1 leading-none font-sans flex items-center gap-2">
-                      <span>{item.product.dosage_form} &middot; {item.product.strength}</span>
-                      <span className="text-amber-600 font-bold font-mono">Exp: {item.inventory.expiry_date}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4">
-                  {/* Stepper qty counts */}
-                  <div className="flex items-center gap-1.5 bg-slate-150 border border-slate-200/50 p-0.5 rounded-lg select-none">
-                    <button
-                      onClick={() => updateCartQuantity(item.product.id, item.quantity - 1)}
-                      className="w-6 h-6 rounded bg-white font-extrabold text-slate-700 hover:bg-slate-50 transition cursor-pointer flex items-center justify-center text-xs"
-                    >
-                      <Minus size={10} />
-                    </button>
-                    <span className="font-extrabold text-slate-800 text-xs w-6 text-center font-mono select-none">
-                      {item.quantity}
-                    </span>
-                    <button
-                      onClick={() => updateCartQuantity(item.product.id, item.quantity + 1)}
-                      className="w-6 h-6 rounded bg-white font-extrabold text-slate-700 hover:bg-slate-50 transition cursor-pointer flex items-center justify-center text-xs"
-                    >
-                      <Plus size={10} />
-                    </button>
-                  </div>
-
-                  {/* Pricing summaries display */}
-                  <div className="text-right w-20">
-                    <div className="font-extrabold text-xs font-mono text-slate-800 leading-tight">
-                      ${(item.product.selling_price * item.quantity).toFixed(2)}
-                    </div>
-                    <span className="text-[10px] text-slate-400 font-mono">
-                      ${item.product.selling_price.toFixed(2)} ea
-                    </span>
-                  </div>
-
-                  <button
-                    onClick={() => removeFromCart(item.product.id)}
-                    className="text-slate-350 hover:text-rose-600 p-1 rounded-md cursor-pointer transition"
-                  >
-                    <Trash2 size={14} />
-                  </button>
-                </div>
-              </article>
+              <CartItem
+                key={item.id}
+                item={item}
+                updateQuantity={updateCartQuantity}
+                remove={removeFromCart}
+              />
             ))
           )}
         </div>
 
         {/* Pricing Totals & Checkout Actions panel */}
-        <div className="p-4 border-t border-slate-200 bg-slate-50/70">
+        <div className="p-6 border-t border-slate-200 bg-white">
           
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
             {/* Discount input setter */}
             <div>
-              <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Discount ($)</label>
-              <input
-                type="number"
-                min="0"
-                step="0.5"
-                placeholder="0.00"
-                value={discountValue || ''}
-                onChange={e => setDiscountValue(Math.max(0, Number(e.target.value)))}
-                className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs outline-none focus:border-teal-700 font-mono"
-              />
+              <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 ml-1">Discount Amount</label>
+              <div className="relative">
+                <span className="absolute left-3 top-2.5 text-slate-400 font-mono text-xs">$</span>
+                <input
+                  type="number"
+                  min="0"
+                  step="0.5"
+                  placeholder="0.00"
+                  value={discountValue || ''}
+                  onChange={e => setDiscountValue(Math.max(0, Number(e.target.value)))}
+                  className="w-full pl-7 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-teal-700 font-mono transition-colors"
+                />
+              </div>
             </div>
 
             {/* Payment Method Option */}
             <div>
-              <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Payment Method</label>
+              <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 ml-1">Payment Method</label>
               <select
                 value={paymentMethod}
                 onChange={e => setPaymentMethod(e.target.value as any)}
-                className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs outline-none focus:border-teal-700 font-medium cursor-pointer"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-teal-700 font-bold cursor-pointer transition-colors"
               >
-                <option value="Cash">Cash</option>
-                <option value="Card">Bank Card</option>
-                <option value="Mobile Money">Mobile Money (Ecocash)</option>
-                <option value="Insurance">Insurance Claim (CIMAS)</option>
-                <option value="Split">Split</option>
+                <option value="Cash">Cash (USD)</option>
+                <option value="Card">Debit/Credit Card</option>
+                <option value="Mobile Money">Mobile Money</option>
+                <option value="Insurance">Insurance Provider</option>
+                <option value="Split">Split Payment</option>
               </select>
             </div>
 
             {/* If cash selected, show cash received helper */}
             {paymentMethod === 'Cash' && (
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Cash Tendered ($)</label>
-                <input
-                  type="number"
-                  placeholder="0.00"
-                  value={cashReceived}
-                  onChange={e => setCashReceived(Number(e.target.value))}
-                  className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs outline-none focus:border-teal-700 font-mono"
-                />
+                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 ml-1">Cash Tendered</label>
+                <div className="relative">
+                  <span className="absolute left-3 top-2.5 text-slate-400 font-mono text-xs">$</span>
+                  <input
+                    type="number"
+                    placeholder="0.00"
+                    value={cashReceived}
+                    onChange={e => setCashReceived(Number(e.target.value))}
+                    className="w-full pl-7 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-teal-700 font-mono transition-colors"
+                  />
+                </div>
               </div>
             )}
           </div>
 
-          {/* Pricing Summary Layout */}
-          <div className="border-b border-dashed border-slate-200 pb-3 mb-3 flex flex-col gap-1.5">
-            <div className="flex items-center justify-between text-xs text-slate-500">
-              <span>Cart Subtotal</span>
-              <span className="font-mono">${subtotal.toFixed(2)}</span>
-            </div>
-            {discountValue > 0 && (
-              <div className="flex items-center justify-between text-xs text-rose-600">
-                <span>Authorized Promo Discount</span>
-                <span className="font-mono">-${discountValue.toFixed(2)}</span>
-              </div>
-            )}
-            <div className="flex items-center justify-between text-xs text-slate-500">
-              <span>Est. Tax (Standard VAT {taxRate * 100}%)</span>
-              <span className="font-mono">${taxAmount.toFixed(2)}</span>
-            </div>
-            {paymentMethod === 'Cash' && typeof cashReceived === 'number' && cashReceived > 0 && (
-              <div className="flex items-center justify-between text-xs text-teal-700">
-                <span>Change Calculator Change</span>
-                <span className="font-mono font-bold">${balanceDue.toFixed(2)}</span>
-              </div>
-            )}
-          </div>
-
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-sm font-extrabold text-slate-700 font-display">Grand Total (USD)</span>
-            <span className="text-2xl font-black text-teal-850 font-mono leading-none">
-              ${roundedTotal.toFixed(2)}
-            </span>
-          </div>
-
-          {/* Transaction Checkout Action Target */}
-          <button
-            onClick={handleCheckoutSubmit}
+          <CheckoutSummary
+            subtotal={subtotal}
+            discount={discountValue}
+            tax={taxAmount}
+            total={roundedTotal}
+            paymentMethod={paymentMethod}
+            cashReceived={cashReceived}
+            balanceDue={balanceDue}
+            onCheckout={handleCheckoutSubmit}
             disabled={cart.length === 0}
-            className="w-full py-3.5 bg-teal-850 hover:bg-teal-750 text-white font-bold rounded-xl shadow-lg shadow-teal-900/10 hover:shadow-xl hover:shadow-teal-900/15 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none transition-all cursor-pointer flex items-center justify-center gap-2 text-sm leading-none"
-          >
-            <Sparkles size={16} /> Complete Sale Checkout
-          </button>
+          />
         </div>
 
       </section>
@@ -777,84 +701,33 @@ export function PosTerminal() {
         </div>
 
         {/* Dynamic Products Grid Content */}
-        <div className="flex-1 overflow-y-auto p-4 bg-slate-50/50">
+        <div className="flex-1 overflow-y-auto p-6 bg-slate-50/50">
           {productCards.length === 0 ? (
-            <div className="text-center p-8 text-slate-400 text-xs">
-              No active products found matching filters.
+            <div className="text-center p-12 text-slate-400 text-xs">
+              <Search size={24} className="mx-auto mb-3 opacity-20" />
+              No clinical products match your current search criteria.
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3.5 select-none">
-              {productCards.map(({ product, inventoryRow }) => {
-                // Find all inventory items for this product to accumulate total quantity available on THIS branch
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 select-none">
+              {productCards.map(({ product }) => {
                 const totalBranchQty = inventory
                   .filter(inv => inv.product_id === product.id && inv.branch_id === currentBranch?.id)
                   .reduce((sum, item) => sum + item.quantity_in_stock, 0);
 
-                const isLowStock = totalBranchQty <= product.reorder_level;
-                const requiresPrescription = product.requires_prescription;
-
                 return (
-                  <article
+                  <ProductCard
                     key={product.id}
+                    product={product}
+                    totalQty={totalBranchQty}
                     onClick={() => {
                       if (totalBranchQty > 0) {
-                        // find matching batch with available stock
                         const availableBatch = inventory.find(inv => inv.product_id === product.id && inv.branch_id === currentBranch?.id && inv.quantity_in_stock > 0);
                         if (availableBatch) addToCart(product, availableBatch);
                       } else {
-                        addNotification('Out of Stock', `${product.name} has zero available stock units left.`, 'warning');
+                        addNotification('Out of Stock', `${product.name} has zero available stock units.`, 'warning');
                       }
                     }}
-                    className={`p-3 bg-white border rounded-2xl hover:border-teal-700 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group ${
-                      totalBranchQty === 0
-                        ? 'opacity-50 border-slate-200 hover:border-slate-250'
-                        : isLowStock
-                        ? 'border-amber-200'
-                        : 'border-slate-150'
-                    }`}
-                  >
-                    <div>
-                      {/* Product Thumbnail Or Brand Pill Banner */}
-                      <div className="flex justify-between items-start mb-2">
-                        <span className="text-[9px] font-bold text-slate-400 font-mono">
-                          {product.sku}
-                        </span>
-                        {requiresPrescription && (
-                          <span className="text-[8px] font-bold text-violet-750 bg-violet-100 px-1 py-0.5 rounded uppercase font-sans">
-                            Rx ONLY
-                          </span>
-                        )}
-                      </div>
-
-                      <h4 className="font-bold text-slate-800 text-xs group-hover:text-teal-900 leading-tight">
-                        {product.name}
-                      </h4>
-                      <p className="text-[10px] text-slate-400 font-sans italic mt-0.5 truncate leading-none">
-                        {product.generic_name}
-                      </p>
-                    </div>
-
-                    <div className="mt-4 pt-2 border-t border-slate-50 flex items-center justify-between">
-                      <div className="font-extrabold text-sm text-slate-800 font-mono">
-                        ${product.selling_price.toFixed(2)}
-                      </div>
-
-                      {/* Stock availability indicator badge */}
-                      {totalBranchQty === 0 ? (
-                        <span className="text-[9px] font-bold text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded uppercase">
-                          No Stock
-                        </span>
-                      ) : isLowStock ? (
-                        <span className="text-[9px] font-bold text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded font-mono">
-                          Only {totalBranchQty}
-                        </span>
-                      ) : (
-                        <span className="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-mono">
-                          {totalBranchQty} left
-                        </span>
-                      )}
-                    </div>
-                  </article>
+                  />
                 );
               })}
             </div>
@@ -922,80 +795,97 @@ export function PosTerminal() {
             </button>
 
             {/* Print Area Selector ID */}
-            <div id="print-receipt-area" className="flex flex-col gap-3 font-mono text-[11px] leading-tight text-slate-800 bg-slate-50/50 p-4 rounded-xl border border-slate-100">
+            <div id="print-receipt-area" className="flex flex-col gap-4 font-mono text-[11px] leading-relaxed text-slate-900 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
               
-              <div className="text-center pb-4 border-b border-black mb-4 flex flex-col items-center print:border-black">
-                <span className="text-3xl mb-1.5 print:hidden">🌿</span>
-                <h3 className="font-extrabold text-black font-display text-sm tracking-tight text-center leading-none">
-                  {settings.find(s => s.key === 'clinic_name')?.value || 'Health Haven Pharmacy'}
+              <div className="text-center pb-6 border-b-2 border-slate-900 mb-6 flex flex-col items-center">
+                <div className="w-12 h-12 rounded-full bg-slate-900 flex items-center justify-center text-white text-xl font-bold mb-3">O</div>
+                <h3 className="font-black text-black font-display text-lg tracking-tight uppercase leading-none">
+                  {settings.find(s => s.key === 'clinic_name')?.value || 'OviCare Pharmacy'}
                 </h3>
-                <p className="text-[10px] text-black tracking-wider font-extrabold uppercase mt-1">
-                  {currentBranch.name}
+                <p className="text-[10px] text-slate-500 font-bold uppercase mt-2 tracking-[0.2em]">
+                  {currentBranch.code} &middot; {currentBranch.city}
                 </p>
-                <p className="text-[10px] text-black mt-1 leading-normal max-w-[200px] text-center">
-                  {currentBranch.address}
+                <p className="text-[9px] text-slate-400 mt-2 max-w-[220px]">
+                  {currentBranch.address} &middot; {currentBranch.phone}
                 </p>
               </div>
 
-              <div className="flex items-center justify-between">
-                <span>RECEIPT:</span>
-                <span className="font-bold">{printedReceipt.sale.receipt_number}</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span>DATE/TIME:</span>
-                <span>{new Date(printedReceipt.sale.sale_date).toLocaleString()}</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span>PAY METHOD:</span>
-                <span className="font-bold uppercase">{printedReceipt.sale.payment_method}</span>
-              </div>
-              {printedReceipt.patient && (
+              <div className="space-y-1.5 border-b border-slate-100 pb-4">
                 <div className="flex items-center justify-between">
-                  <span>PATIENT:</span>
-                  <span>{printedReceipt.patient.full_name}</span>
+                  <span className="text-slate-400">DOC REF:</span>
+                  <span className="font-bold">{printedReceipt.sale.receipt_number}</span>
                 </div>
-              )}
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-400">TIMESTAMP:</span>
+                  <span>{new Date(printedReceipt.sale.sale_date).toLocaleString()}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-400">CASHIER:</span>
+                  <span>{currentProfile.full_name.split(' ')[0]}</span>
+                </div>
+                {printedReceipt.patient && (
+                  <div className="flex items-center justify-between border-t border-slate-50 pt-1.5 mt-1.5">
+                    <span className="text-slate-400">PATIENT:</span>
+                    <span className="font-bold">{printedReceipt.patient.full_name}</span>
+                  </div>
+                )}
+              </div>
 
-              <div className="border-t border-b border-dashed border-slate-300 py-3 my-2 flex flex-col gap-2">
-                <div className="flex items-center justify-between font-bold">
-                  <span>ITEM DESCR</span>
-                  <span>QTY x UNIT = TOTAL</span>
+              <div className="py-4 border-b-2 border-slate-900 border-dashed space-y-3">
+                <div className="flex items-center justify-between font-black text-[10px] text-slate-400 uppercase tracking-widest">
+                  <span>Description</span>
+                  <span>Total</span>
                 </div>
                 {printedReceipt.cartSnapshot.map((item: any) => (
-                  <div key={item.id} className="flex justify-between">
-                    <div>
-                      <div>{item.product.name}</div>
-                      <div className="text-[9px] text-slate-400 font-sans mt-0.5">Batch: {item.inventory.batch_number}</div>
+                  <div key={item.id} className="space-y-1">
+                    <div className="flex justify-between font-bold">
+                      <span>{item.product.name}</span>
+                      <span>${(item.product.selling_price * item.quantity).toFixed(2)}</span>
                     </div>
-                    <span>{item.quantity} x ${item.product.selling_price.toFixed(2)} = ${(item.product.selling_price * item.quantity).toFixed(2)}</span>
+                    <div className="flex justify-between text-[10px] text-slate-400">
+                      <span>{item.quantity} x ${item.product.selling_price.toFixed(2)}</span>
+                      <span>Batch: {item.inventory.batch_number}</span>
+                    </div>
                   </div>
                 ))}
               </div>
 
-              <div className="flex flex-col gap-1.5 items-end ml-auto w-1/2">
-                <div className="flex justify-between w-full">
-                  <span>SUBTOTAL:</span>
+              <div className="flex flex-col gap-2 py-4">
+                <div className="flex justify-between">
+                  <span className="text-slate-400 uppercase font-bold text-[10px]">Subtotal</span>
                   <span>${printedReceipt.sale.subtotal.toFixed(2)}</span>
                 </div>
                 {printedReceipt.sale.discount_amount > 0 && (
-                  <div className="flex justify-between w-full text-rose-600">
-                    <span>DISCOUNT:</span>
+                  <div className="flex justify-between text-rose-600 font-bold">
+                    <span className="uppercase text-[10px]">Discount</span>
                     <span>-${printedReceipt.sale.discount_amount.toFixed(2)}</span>
                   </div>
                 )}
-                <div className="flex justify-between w-full">
-                  <span>TAX (VAT):</span>
+                <div className="flex justify-between">
+                  <span className="text-slate-400 uppercase font-bold text-[10px]">Tax (15%)</span>
                   <span>${printedReceipt.sale.tax_amount.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between w-full font-bold text-xs border-t border-slate-300 pt-1">
-                  <span>TOTAL DUE:</span>
+                <div className="flex justify-between font-black text-sm border-t-2 border-slate-900 pt-3 mt-1">
+                  <span>TOTAL AMOUNT</span>
                   <span>${printedReceipt.sale.total_amount.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between text-[10px] font-bold text-slate-400 mt-1">
+                  <span>PAYMENT VIA</span>
+                  <span className="uppercase">{printedReceipt.sale.payment_method}</span>
                 </div>
               </div>
 
-              <p className="text-center font-sans text-[10px] text-slate-400 leading-normal mt-4 border-t border-slate-200 pt-3 max-w-[280px] mx-auto">
-                {settings.find(s => s.key === 'receipt_footer_text')?.value || 'Thank you for choosing Health Haven.'}
-              </p>
+              <div className="text-center mt-6 space-y-4">
+                <div className="flex justify-center">
+                  <QrCode size={64} className="text-slate-900 opacity-20" />
+                </div>
+                <p className="font-sans text-[10px] text-slate-400 leading-relaxed italic max-w-[240px] mx-auto">
+                  "{settings.find(s => s.key === 'receipt_footer_text')?.value || 'Providing excellence in pharmaceutical care.'}"
+                </p>
+                <div className="text-[8px] font-bold text-slate-300 uppercase tracking-[0.3em]">
+                  *** End of Transaction ***
+                </div>
+              </div>
             </div>
 
             {/* Control buttons */}

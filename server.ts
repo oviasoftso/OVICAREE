@@ -53,34 +53,42 @@ app.post("/api/ai/clinical-assess", async (req, res) => {
 
     const promptText = `
       You are an expert clinical pharmacy advisor for OviCare.
-      Analyze this clinical dispensing scenario:
-      Patient Information:
-      - Full Name: ${patient?.full_name}
-      - DOB/Age: ${patient?.date_of_birth}
-      - Documented Allergies: ${patient?.allergies?.join(", ") || "None"}
-      - Medical Notes: ${patient?.medical_notes || "None"}
+      Analyze this clinical dispensing scenario with extreme rigor:
 
-      Prescribed Medication Details:
-      - Drug Name/Strength: ${prescription?.selected_product?.name} (${prescription?.selected_product?.strength})
-      - Generic Formula: ${prescription?.selected_product?.generic_name}
-      - Dosage Instruction: ${prescription?.dosage}
-      - Dosage Frequency: ${prescription?.frequency}
-      - Quantity/Duration: ${prescription?.quantity} items for ${prescription?.duration || "unspecified"}
-      - Notes / Clinical notes: ${prescription?.notes || "None"}
+      Patient Profile:
+      - Name: ${patient?.full_name}
+      - DOB: ${patient?.date_of_birth}
+      - Chronic Conditions: ${patient?.chronic_conditions?.join(", ") || "None"}
+      - Known Allergies: ${patient?.allergies?.join(", ") || "None"}
+      - Medical History: ${patient?.medical_notes || "No additional notes"}
 
-      Perform a rigorous, professional clinical evaluation. Provide the output strictly in valid JSON format matching this schema:
+      Prescription Order:
+      - Medication: ${prescription?.selected_product?.name}
+      - Generic Name: ${prescription?.selected_product?.generic_name}
+      - Formulation: ${prescription?.selected_product?.dosage_form} (${prescription?.selected_product?.strength})
+      - Regimen: ${prescription?.dosage} ${prescription?.frequency} for ${prescription?.duration || "unspecified duration"}
+      - Quantity: ${prescription?.quantity} units
+      - Clinician Notes: ${prescription?.notes || "None provided"}
+
+      Rules for Evaluation:
+      1. Cross-reference generic components against the patient's allergy list.
+      2. Check for contraindications based on documented chronic conditions.
+      3. Validate if the dosage regimen is within standard therapeutic ranges.
+      4. Flag any known high-severity interactions between this drug and common OTC medications.
+
+      Provide the output strictly in valid JSON matching this schema:
       {
         "riskLevel": "Safe" | "Caution" | "Severe Risk",
-        "summary": "Short 1-sentence assessment summary",
-        "allergiesAnalysis": "Analysis of potential allergy collisions. Does the drug or its generic composition cross-react with documented allergies?",
-        "dosageRating": "Normal Range" | "Excessive Dose Warning" | "Under-dosed",
-        "precautions": ["Pill instruction 1", "Pill instruction 2", ...],
-        "alternatives": "Alternative medications/action plan if severe risk or issues"
+        "summary": "Concise professional verdict",
+        "allergiesAnalysis": "Detailed cross-reactivity scan",
+        "dosageRating": "Normal Range" | "Potential Overdose" | "Sub-therapeutic",
+        "precautions": ["Critical clinical instruction 1", "Patient counseling point 2", ...],
+        "alternatives": "Recommended alternative strategy if risk is elevated"
       }
     `;
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemini-2.0-flash",
       contents: promptText,
       config: {
         responseMimeType: "application/json",
@@ -134,31 +142,35 @@ app.post("/api/ai/inventory-optimize", async (req, res) => {
     }
 
     const promptText = `
-      You are an enterprise healthcare supply chain expert analyzing branch telemetry.
-      Data structures provided:
-      - Branches: ${JSON.stringify(branches)}
-      - Diagnostic Stock Inventory levels: ${JSON.stringify(inventory)}
-      - Therapeutics: ${JSON.stringify(products?.map((p: any) => ({ id: p.id, name: p.name, reorder_level: p.reorder_level })))}
+      You are an OviCare Supply Chain Strategist. Analyze these branch inventory telemetry points:
+      - Network Nodes: ${JSON.stringify(branches.map((b: any) => ({ id: b.id, name: b.name })))}
+      - Inventory Levels: ${JSON.stringify(inventory.map((i: any) => ({ product_id: i.product_id, branch_id: i.branch_id, qty: i.quantity_in_stock, expiry: i.expiry_date })))}
+      - Product Metadata: ${JSON.stringify(products?.map((p: any) => ({ id: p.id, name: p.name, reorder_level: p.reorder_level })))}
 
-      Write a tailored restock and branch rebalancing advisory. We want to identify when a product is low in stock or out of stock at one branch, and has ample stock at another, to propose an inter-branch logistics transfer.
-      Output the proposed strategy strictly as valid JSON format matching this schema:
+      Task: Propose a "Network Rebalancing Plan" to optimize stock availability and minimize waste.
+      Identify:
+      1. Critical Stock-outs: Branch A is out of Product X, while Branch B has a surplus.
+      2. Expiry Mitigation: Move near-expiry items to high-volume branches to ensure they are dispensed.
+      3. Reorder Logic: Identify items that are low across all branches and require a new Purchase Order from a supplier.
+
+      Output strictly as valid JSON:
       {
-        "strategy": "High level summary of the optimizing approach",
+        "strategy": "Core logistical objective for this cycle",
         "recommendations": [
           {
-            "fromBranch": "Branch Name",
-            "toBranch": "Branch Name",
+            "fromBranch": "Source Branch Name",
+            "toBranch": "Destination Branch Name",
             "productName": "Medication Name",
-            "qty": 15,
-            "reason": "Detailed medical justification"
+            "qty": number,
+            "reason": "Logistical or clinical justification"
           }
         ],
-        "outlookSummary": "Outlook summary of the branch logistics and predicted benefits."
+        "outlookSummary": "Predicted operational impact of these transfers"
       }
     `;
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemini-2.0-flash",
       contents: promptText,
       config: {
         responseMimeType: "application/json",
@@ -216,7 +228,7 @@ app.post("/api/ai/chat", async (req, res) => {
 
     // Generate output with general assistant context
     const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemini-2.0-flash",
       contents: history,
       config: {
         systemInstruction: "You are the clinical medicine director and assistant pharmacist simulator at OviCare. Provide professional, objective, high-accuracy clinical analysis, advice on dosage, warnings about interactions, drug-food conflicts, and patient-centered counseling instructions. Always warn that you are an AI assistant and clinical oversight is required."

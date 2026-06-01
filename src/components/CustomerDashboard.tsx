@@ -114,33 +114,47 @@ export function CustomerDashboard() {
         <div className="col-span-1 lg:col-span-7 flex flex-col gap-6">
           
           {/* Section A: Points trackers */}
-          <section className="bg-white border border-slate-150 p-6 rounded-2xl shadow-sm flex flex-col justify-between">
-            <div>
-              <div className="flex justify-between items-start mb-4">
+          <section className="bg-white border border-slate-150 p-8 rounded-[2.5rem] shadow-sm flex flex-col justify-between relative overflow-hidden group">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-teal-50 rounded-bl-[5rem] -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+            <div className="relative z-10">
+              <div className="flex justify-between items-start mb-6">
                 <div>
-                  <span className="text-teal-850 text-[10px] font-bold uppercase tracking-wider">Rewards Tier Level</span>
-                  <h4 className="font-extrabold text-slate-800 font-display text-base leading-tight">Your OviCare Rewards Meter</h4>
+                  <span className="text-teal-600 text-[10px] font-black uppercase tracking-[0.2em] mb-1 block">Loyalty Program</span>
+                  <h4 className="font-black text-slate-900 font-display text-2xl tracking-tight leading-tight">Rewards Meter</h4>
                 </div>
-                <Gift className="text-teal-850" size={20} />
+                <div className="w-12 h-12 rounded-2xl bg-teal-900 text-white flex items-center justify-center shadow-lg shadow-teal-900/20">
+                  <Gift size={24} strokeWidth={2.5} />
+                </div>
               </div>
 
-              {/* Progress bar to reward */}
-              <div className="bg-slate-50 border border-slate-100 p-4 rounded-xl flex flex-col gap-2.5">
-                <div className="flex justify-between text-xs font-bold font-mono">
-                  <span>{activePatient.loyalty_points} / 500 PTS</span>
-                  <span className="text-teal-850">Earned</span>
+              {/* Progress visual */}
+              <div className="bg-slate-50 border border-slate-100 p-6 rounded-3xl flex flex-col gap-4">
+                <div className="flex justify-between items-end">
+                  <div className="flex flex-col">
+                    <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Active Balance</span>
+                    <span className="text-4xl font-black text-teal-900 font-mono tracking-tighter">{activePatient.loyalty_points} <span className="text-sm text-teal-600">PTS</span></span>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Next Goal</span>
+                    <span className="text-sm font-black text-slate-900 block">500 PTS</span>
+                  </div>
                 </div>
                 
-                <div className="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                <div className="w-full bg-slate-200 h-3 rounded-full overflow-hidden shadow-inner">
                   <div
-                    className="bg-teal-800 h-full rounded-full transition-all duration-500"
+                    className="bg-gradient-to-r from-teal-600 to-emerald-400 h-full rounded-full transition-all duration-1000 ease-out"
                     style={{ width: `${Math.min((activePatient.loyalty_points / 500) * 100, 100)}%` }}
                   />
                 </div>
 
-                <p className="text-[10px] text-slate-400 mt-1 leading-relaxed">
-                  Earned {activePatient.loyalty_points} diagnostic points. Accumulate 500 points to unlock an automated <strong>$10 discount copay voucher</strong> on your next chronic checkup.
-                </p>
+                <div className="flex items-center gap-3 p-3 bg-white border border-slate-100 rounded-2xl shadow-sm">
+                  <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0">
+                    <Sparkles size={16} />
+                  </div>
+                  <p className="text-[11px] text-slate-500 font-medium leading-relaxed">
+                    You're only <strong className="text-teal-900 font-black">{Math.max(0, 500 - activePatient.loyalty_points)} points</strong> away from a <strong>$10 clinic credit</strong>. Keep maintaining your wellness goals!
+                  </p>
+                </div>
               </div>
             </div>
           </section>
@@ -209,27 +223,33 @@ export function CustomerDashboard() {
         {/* Right: Dynamic Medical wellness advice (5 cols) */}
         <div className="col-span-1 lg:col-span-5 flex flex-col gap-6">
           
-          <section className="bg-white border border-slate-150 p-6 rounded-2xl shadow-sm flex-1 flex flex-col">
-            <h4 className="font-extrabold text-slate-800 text-xs font-display uppercase tracking-wider mb-4 flex items-center gap-2">
-              <Compass size={16} className="text-teal-850" />
-              <span>Diagnostic Clinical Advice</span>
+          <section className="bg-white border border-slate-150 p-8 rounded-[2.5rem] shadow-sm flex-1 flex flex-col relative overflow-hidden">
+            <h4 className="font-black text-slate-900 text-xs font-display uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
+              <Compass size={16} className="text-teal-600" />
+              <span>Diagnostic Wellness Feed</span>
             </h4>
 
-            <div className="flex bg-teal-500/5 border border-teal-150 p-4 rounded-xl mb-5 gap-3">
-              <Sparkles className="text-teal-800 flex-shrink-0" size={18} />
-              <div className="text-xs text-teal-950 font-medium">
-                Clinical advices and healthy recommendations analyzed dynamic-first based on patient historical electronic profiles.
+            <div className="p-5 bg-teal-900 text-white rounded-3xl mb-8 relative overflow-hidden shadow-lg shadow-teal-900/20">
+              <Sparkles className="absolute top-2 right-2 text-teal-400 opacity-30" size={48} />
+              <div className="relative z-10">
+                <p className="text-xs font-bold leading-relaxed">
+                  Your personalized health insights, curated from your clinical electronic profile.
+                </p>
               </div>
             </div>
 
-            <div className="flex-1 flex flex-col gap-4 overflow-y-auto">
+            <div className="flex-1 flex flex-col gap-4 overflow-y-auto scrollbar-none pr-1">
               {generateWellnessInsights(activePatient.chronic_conditions).map((rec, idx) => (
-                <article key={idx} className="border border-slate-150 p-4 rounded-xl bg-slate-50/20 shadow-sm">
-                  <h5 className="font-extrabold text-slate-800 text-xs flex items-center gap-1.5 mb-1.5">
-                    <ShieldCheck className="text-emerald-700" size={14} />
-                    <span>{rec.title}</span>
+                <article key={idx} className="p-5 rounded-3xl bg-slate-50 border border-slate-100 hover:border-teal-500 transition-all hover:bg-white hover:shadow-md group">
+                  <div className="w-8 h-8 rounded-xl bg-white flex items-center justify-center mb-3 shadow-sm border border-slate-100 group-hover:bg-teal-50 group-hover:border-teal-100 transition-colors">
+                    <ShieldCheck className="text-teal-600" size={16} />
+                  </div>
+                  <h5 className="font-black text-slate-900 text-sm mb-2 leading-tight">
+                    {rec.title}
                   </h5>
-                  <p className="text-[11px] text-slate-500 leading-relaxed font-sans">{rec.desc}</p>
+                  <p className="text-[11px] text-slate-500 leading-relaxed font-medium">
+                    {rec.desc}
+                  </p>
                 </article>
               ))}
             </div>

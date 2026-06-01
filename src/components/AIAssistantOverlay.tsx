@@ -260,38 +260,49 @@ export function AIAssistantOverlay() {
               
               {/* TAB 1: Chat assistant */}
               {activeTab === 'chat' && (
-                <div className="flex flex-col h-full gap-4">
-                  <div className="flex-1 overflow-y-auto pr-1 flex flex-col gap-4 max-h-[calc(100vh-250px)]">
+                <div className="flex flex-col h-full gap-6">
+                  <div className="flex-1 overflow-y-auto pr-1 flex flex-col gap-6 max-h-[calc(100vh-280px)] scrollbar-none">
                     {messages.map((m, idx) => {
                       const isAssistant = m.role === 'assistant';
                       return (
                         <div
                           key={idx}
-                          className={`flex ${isAssistant ? 'justify-start' : 'justify-end'}`}
+                          className={`flex items-start gap-3 ${isAssistant ? 'justify-start' : 'justify-end'}`}
                         >
+                          {isAssistant && (
+                            <div className="w-8 h-8 rounded-xl bg-teal-900 flex items-center justify-center text-emerald-400 shadow-lg border border-teal-800 flex-shrink-0 mt-1">
+                              <Sparkles size={14} />
+                            </div>
+                          )}
                           <div
-                            className={`max-w-[85%] rounded-2xl p-3.5 text-xs shadow-sm leading-relaxed ${
+                            className={`max-w-[80%] rounded-3xl p-4 text-xs shadow-soft leading-relaxed relative ${
                               isAssistant
-                                ? 'bg-white border border-slate-200 text-slate-850 rounded-tl-none font-medium'
-                                : 'bg-teal-850 text-white rounded-tr-none font-semibold'
+                                ? 'bg-white border border-slate-100 text-slate-800 rounded-tl-none font-medium'
+                                : 'bg-teal-900 text-white rounded-tr-none font-bold'
                             }`}
                           >
-                            {isAssistant && (
-                              <div className="text-[9px] font-extrabold uppercase tracking-widest text-[#0CA5E9] mb-1 leading-none flex items-center gap-1">
-                                <Sparkles size={8} />
-                                ON-DUTY AI CLINICIAN
+                            {!isAssistant && (
+                              <div className="absolute -top-5 right-2 text-[9px] font-black text-slate-400 uppercase tracking-widest">
+                                Pharmacist Request
                               </div>
                             )}
                             <div className="whitespace-pre-wrap">{m.content}</div>
                           </div>
+                          {!isAssistant && (
+                            <div className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 border border-slate-200 flex-shrink-0 mt-1">
+                              <Zap size={14} />
+                            </div>
+                          )}
                         </div>
                       );
                     })}
                     {isTyping && (
-                      <div className="flex justify-start">
-                        <div className="bg-white border border-slate-200 text-slate-500 rounded-2xl rounded-tl-none p-3 shadow-sm text-xs flex items-center gap-2 font-medium">
-                          <Loader2 size={14} className="animate-spin text-teal-850" />
-                          <span>Gemini is compiling medical analysis...</span>
+                      <div className="flex items-start gap-3">
+                        <div className="w-8 h-8 rounded-xl bg-teal-900 flex items-center justify-center text-emerald-400 shadow-lg border border-teal-800 flex-shrink-0">
+                          <Loader2 size={14} className="animate-spin" />
+                        </div>
+                        <div className="bg-white border border-slate-100 text-slate-400 rounded-3xl rounded-tl-none p-4 shadow-soft text-[10px] flex items-center gap-2 font-bold uppercase tracking-widest">
+                          Gemini is formulating clinical reasoning...
                         </div>
                       </div>
                     )}
@@ -299,21 +310,21 @@ export function AIAssistantOverlay() {
                   </div>
 
                   {/* Chat Input Field footer */}
-                  <form onSubmit={handleSendMessage} className="flex gap-2 bg-white p-2 border border-slate-200 rounded-xl shadow-inner mt-auto">
+                  <form onSubmit={handleSendMessage} className="flex gap-2 bg-slate-50 p-3 border border-slate-200 rounded-3xl shadow-inner mt-auto items-center group focus-within:border-teal-600 transition-colors">
                     <input
                       type="text"
-                      className="flex-1 bg-transparent px-3 py-1.5 text-xs text-slate-800 focus:outline-none"
-                      placeholder="Ask about active ingredient interactions (OTC / Rx)..."
+                      className="flex-1 bg-transparent px-3 py-1 text-xs text-slate-800 focus:outline-none font-medium"
+                      placeholder="Consult on drug interactions or regimens..."
                       value={inputVal}
                       onChange={e => setInputVal(e.target.value)}
                       disabled={isTyping}
                     />
                     <button
                       type="submit"
-                      className="p-1.5 rounded-lg bg-teal-850 hover:bg-teal-700 text-white transition flex items-center justify-center cursor-pointer"
+                      className="w-10 h-10 rounded-2xl bg-teal-900 hover:bg-teal-950 text-white transition-all flex items-center justify-center cursor-pointer shadow-lg active:scale-95 disabled:bg-slate-300 disabled:shadow-none"
                       disabled={isTyping}
                     >
-                      <Send size={14} />
+                      <Send size={16} strokeWidth={3} />
                     </button>
                   </form>
                 </div>
