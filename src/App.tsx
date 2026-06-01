@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   LayoutDashboard,
   ShoppingBag,
@@ -74,11 +74,6 @@ export default function App() {
     setActiveView('dashboard');
   };
 
-  // Render Landing Page if not in active state
-  if (!inApp) {
-    return <MarketingPage onStart={handleStartDemo} />;
-  }
-
   // Calculate Title representation
   const viewTitles: Record<string, string> = {
     dashboard: 'Pharmacy Operations Executive Dashboard',
@@ -101,6 +96,44 @@ export default function App() {
   };
 
   const headerTitle = viewTitles[activeView] || 'OviCare Smart Medical Workspace';
+
+  const salesTrendData = useMemo(() => {
+    const last7Days = [...Array(7)].map((_, i) => {
+      const d = new Date();
+      d.setDate(d.getDate() - (6 - i));
+      return d.toISOString().split('T')[0];
+    });
+
+    return last7Days.map(date => {
+      const daySales = sales.filter(s => s.sale_date.startsWith(date));
+      return {
+        date: new Date(date).toLocaleDateString('en-US', { weekday: 'short' }),
+        amount: daySales.reduce((sum, s) => sum + s.total_amount, 0)
+      };
+    });
+  }, [sales]);
+
+  const stats = useMemo(() => {
+    let lowCounter = 0;
+    products.forEach(p => {
+      const localQty = inventory
+        .filter(inv => inv.product_id === p.id && inv.branch_id === currentBranch?.id)
+        .reduce((sum, item) => sum + item.quantity_in_stock, 0);
+      if (localQty <= p.reorder_level) lowCounter++;
+    });
+
+    return {
+      totalSales: sales.reduce((sum, s) => sum + s.total_amount, 0),
+      activePrescriptions: prescriptions.filter(p => p.branch_id === currentBranch?.id).length,
+      lowStockAlerts: lowCounter,
+      totalProducts: products.length
+    };
+  }, [sales, prescriptions, inventory, products, currentBranch]);
+
+  // Render Landing Page if not in active state
+  if (!inApp) {
+    return <MarketingPage onStart={handleStartDemo} />;
+  }
 
   return (
     <div className="flex flex-col md:flex-row bg-[#FAFAFA] h-[100dvh] relative overflow-hidden font-sans select-none text-slate-800">
@@ -161,37 +194,28 @@ export default function App() {
                   <article className="bg-white border border-slate-100 p-6 rounded-[1.25rem] shadow-sm flex flex-col justify-between">
                     <span className="text-slate-500 text-[11px] font-semibold uppercase tracking-wider mb-2">Today's Sales</span>
                     <div className="text-3xl font-display font-bold text-slate-900 tracking-tight mt-1">
-                      ${sales.reduce((sum, s) => sum + s.total_amount, 0).toFixed(2)}
+                      ${stats.totalSales.toFixed(2)}
                     </div>
                   </article>
 
                   <article className="bg-white border border-slate-100 p-6 rounded-[1.25rem] shadow-sm flex flex-col justify-between">
                     <span className="text-slate-500 text-[11px] font-semibold uppercase tracking-wider mb-2">Active Prescriptions</span>
                     <div className="text-3xl font-display font-bold text-slate-900 tracking-tight mt-1">
-                      {prescriptions.filter(p => p.branch_id === currentBranch?.id).length}
+                      {stats.activePrescriptions}
                     </div>
                   </article>
 
                   <article className="bg-white border border-slate-100 p-6 rounded-[1.25rem] shadow-sm flex flex-col justify-between">
                     <span className="text-slate-500 text-[11px] font-semibold uppercase tracking-wider mb-2">Low-Stock Alerts</span>
                     <div className="text-3xl font-display font-bold text-slate-900 tracking-tight mt-1">
-                      {(() => {
-                        let lowCounter = 0;
-                        products.forEach(p => {
-                          const localQty = inventory
-                            .filter(inv => inv.product_id === p.id && inv.branch_id === currentBranch?.id)
-                            .reduce((sum, item) => sum + item.quantity_in_stock, 0);
-                          if (localQty <= p.reorder_level) lowCounter++;
-                        });
-                        return lowCounter;
-                      })()}
+                      {stats.lowStockAlerts}
                     </div>
                   </article>
 
                   <article className="bg-white border border-slate-100 p-6 rounded-[1.25rem] shadow-sm flex flex-col justify-between">
                     <span className="text-slate-500 text-[11px] font-semibold uppercase tracking-wider mb-2">Drug Catalogue</span>
                     <div className="text-3xl font-display font-bold text-slate-900 tracking-tight mt-1">
-                      {products.length}
+                      {stats.totalProducts}
                     </div>
                   </article>
 
@@ -214,21 +238,7 @@ export default function App() {
 
                     <div className="flex-1 min-h-[240px]">
                       <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={(() => {
-                          const last7Days = [...Array(7)].map((_, i) => {
-                            const d = new Date();
-                            d.setDate(d.getDate() - (6 - i));
-                            return d.toISOString().split('T')[0];
-                          });
-
-                          return last7Days.map(date => {
-                            const daySales = sales.filter(s => s.sale_date.startsWith(date));
-                            return {
-                              date: new Date(date).toLocaleDateString('en-US', { weekday: 'short' }),
-                              amount: daySales.reduce((sum, s) => sum + s.total_amount, 0)
-                            };
-                          });
-                        })()}>
+                        <AreaChart data={salesTrendData}>
                           <defs>
                             <linearGradient id="colorAmount" x1="0" y1="0" x2="0" y2="1">
                               <stop offset="5%" stopColor="#14b8a6" stopOpacity={0.1}/>

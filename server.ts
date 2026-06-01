@@ -88,7 +88,7 @@ app.post("/api/ai/clinical-assess", async (req, res) => {
     `;
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemini-2.0-flash",
       contents: promptText,
       config: {
         responseMimeType: "application/json",
@@ -170,7 +170,7 @@ app.post("/api/ai/inventory-optimize", async (req, res) => {
     `;
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemini-2.0-flash",
       contents: promptText,
       config: {
         responseMimeType: "application/json",
@@ -228,7 +228,7 @@ app.post("/api/ai/chat", async (req, res) => {
 
     // Generate output with general assistant context
     const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
+      model: "gemini-2.0-flash",
       contents: history,
       config: {
         systemInstruction: "You are the clinical medicine director and assistant pharmacist simulator at OviCare. Provide professional, objective, high-accuracy clinical analysis, advice on dosage, warnings about interactions, drug-food conflicts, and patient-centered counseling instructions. Always warn that you are an AI assistant and clinical oversight is required."
